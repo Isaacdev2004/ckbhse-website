@@ -6,18 +6,23 @@ export const isoManagementServices = [
     category: 'iso-management',
     title: 'ISO 45001',
     subtitle:
-      'Occupational health and safety management system certification support.',
+      'Developing Effective Management Systems. Supporting Certification Readiness.',
     icon: 'Shield',
     summary:
-      'ISO 45001 implementation, gap analysis, and certification support for occupational health and safety management.',
+      'ISO 45001 occupational health and safety management system development, implementation support, gap assessments and certification readiness.',
     overview: [
-      'ISO 45001 is the international standard for OH&S management. We guide organisations from initial gap analysis through certification and ongoing maintenance.',
+      'ISO 45001 is the international standard for occupational health and safety management systems.',
+      'We help organisations develop effective OH&S management systems — from gap assessment and documentation through implementation, internal audit support and certification readiness.',
     ],
     objectives: [
       'Conduct ISO 45001 gap analysis against current practices',
       'Develop OH&S policy, objectives, and documentation',
       'Implement operational controls and performance evaluation',
       'Prepare for stage 1 and stage 2 certification audits',
+      'Support internal audit and management review',
+      'Corrective and preventive action planning',
+      'Certification readiness support',
+      'Continual improvement planning',
     ],
     keyBenefits: [
       benefit(
@@ -48,18 +53,25 @@ export const isoManagementServices = [
     slug: 'iso-14001',
     category: 'iso-management',
     title: 'ISO 14001 Certification',
-    subtitle: 'Environmental management system certification and maintenance.',
+    subtitle:
+      'Developing Effective Environmental Management Systems. Supporting Certification Readiness.',
     icon: 'Leaf',
     summary:
-      'Full ISO 14001 certification support including gap analysis, implementation, internal audit, and surveillance preparation.',
+      'ISO 14001 environmental management system development, implementation support, gap assessments and certification readiness.',
     overview: [
-      'Achieve and maintain ISO 14001 certification with expert consultancy supporting every stage of the certification lifecycle.',
+      'We support organisations to develop and implement effective environmental management systems aligned to ISO 14001.',
+      'Support includes gap assessments, management system development, policy and procedure work, implementation, internal audit, management review, corrective action planning and certification readiness.',
     ],
     objectives: [
-      'Gap analysis against ISO 14001:2015 requirements',
-      'Environmental aspects and impacts assessment',
-      'Documentation and operational control implementation',
-      'Internal audit and management review support',
+      'Gap assessments against ISO 14001 requirements',
+      'Environmental management system development',
+      'Policy and procedure development',
+      'Implementation support',
+      'Internal audit support',
+      'Management review support',
+      'Corrective and preventive action planning',
+      'Certification readiness',
+      'Continual improvement planning',
     ],
     keyBenefits: [
       benefit(

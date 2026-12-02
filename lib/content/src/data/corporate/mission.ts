@@ -11,60 +11,35 @@ export const missionPageData = {
   seo: {
     title: 'Our Mission | CKBHSE Limited',
     description:
-      'CKBHSE Limited mission: to protect people, strengthen compliance, and enable organisations to operate safely and sustainably across the UK.',
+      'To provide professional, practical and commercially focused Health, Safety and Environmental consultancy that protects people, manages risk and supports sustainable business performance.',
   },
   hero: {
-    badge: 'Mission',
-    title: 'Protecting people. Enabling performance.',
+    badge: 'Our Mission',
+    title: 'Professional. Practical. Commercially focused.',
     description:
-      'Our mission is to help organisations manage health, safety, and environmental risks with clarity, confidence, and measurable outcomes.',
+      'Our mission guides every consultancy engagement we deliver.',
   },
   breadcrumbs: [...aboutCrumb, { label: 'Mission', href: '/about/mission' }],
   sections: [
     {
       type: 'quote',
-      text: 'To protect people, strengthen compliance, and enable organisations to operate safely, sustainably, and with full regulatory confidence.',
+      text: 'To provide professional, practical and commercially focused Health, Safety and Environmental consultancy services that protect people, manage risk and support organisations in achieving sustainable business performance.',
+      attribution: 'CKBHSE Limited',
     },
     {
       type: 'prose',
-      title: 'Mission Statement',
+      title: 'What this means in practice',
       paragraphs: [
-        'CKBHSE Limited exists to deliver expert HSE consultancy that reduces harm, improves operational resilience, and supports long-term business performance.',
-        'We partner with leadership teams to translate regulatory requirements into practical systems that work on the ground — not just on paper.',
-      ],
-    },
-    {
-      type: 'list',
-      title: 'Strategic Objectives',
-      items: [
-        'Deliver measurable improvements in workplace safety and environmental performance',
-        'Support clients through ISO certification and ongoing management system maintenance',
-        'Provide accredited training that builds internal HSE capability',
-        'Respond to incidents and audits with rigorous, evidence-based analysis',
-        'Invest in consultant development and industry-leading methodology',
-      ],
-    },
-    {
-      type: 'prose',
-      title: 'Customer Commitment',
-      paragraphs: [
-        'Every client receives transparent scoping, clear deliverables, and direct access to qualified consultants. We commit to honest assessments, actionable recommendations, and follow-through that respects your operational realities.',
-        'Our retainers and project engagements are structured for accountability — with defined milestones, reporting, and escalation paths when urgent support is required.',
-      ],
-    },
-    {
-      type: 'prose',
-      title: 'Long-term Vision Alignment',
-      paragraphs: [
-        'Our mission aligns with a broader vision of industry leadership in HSE consultancy — where safety culture and environmental stewardship are integrated into strategic decision-making at every level of the organisation.',
+        'We help organisations meet statutory obligations, control operational risks and develop management systems that work in real workplaces — not just on paper.',
+        'Our objective is simple: to make effective HSE management work for your business.',
       ],
     },
   ],
   cta: {
-    title: 'See how our mission translates into client outcomes',
+    title: 'Talk to us about your requirements',
     description:
-      'Explore case studies and service capabilities across your sector.',
-    buttonLabel: 'View Case Studies',
+      'Book your free 15-minute initial consultation.',
+    buttonLabel: 'Contact CKBHSE',
     buttonHref: '/contact',
   },
 } satisfies CorporatePageContent;

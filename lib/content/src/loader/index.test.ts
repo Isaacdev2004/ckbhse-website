@@ -4,8 +4,8 @@ import { contentLoader } from './index.js';
 describe('FileContentLoader', () => {
   it('loads and validates site configuration', () => {
     const site = contentLoader.getSiteConfig();
-    expect(site.navigation).toHaveLength(6);
-    expect(site.cta.label).toBe('Book Consultation');
+    expect(site.navigation).toHaveLength(5);
+    expect(site.cta.label).toBe('Book Free Consultation');
   });
 
   it('loads services with expected item count', () => {
@@ -19,7 +19,7 @@ describe('FileContentLoader', () => {
       'health-safety',
       'health-safety-audits',
     );
-    expect(page?.title).toBe('Health & Safety Audits');
+    expect(page?.title).toBe('HSE Auditing & Consultancy');
     expect(page?.path).toBe('/services/health-safety/health-safety-audits');
   });
 
@@ -39,11 +39,12 @@ describe('FileContentLoader', () => {
     expect(first).toBe(second);
   });
 
-  it('loads all twelve corporate pages', () => {
+  it('loads all eleven corporate pages', () => {
     const pages = contentLoader.getCorporatePages();
-    expect(pages).toHaveLength(12);
+    expect(pages).toHaveLength(11);
     expect(pages.map((p) => p.path)).toContain('/about');
     expect(pages.map((p) => p.path)).toContain('/about/mission');
+    expect(pages.map((p) => p.path)).toContain('/about/leadership');
   });
 
   it('resolves corporate pages by path', () => {
@@ -81,10 +82,10 @@ describe('FileContentLoader', () => {
     expect(hub.featuredIndustries.length).toBeGreaterThan(0);
   });
 
-  it('loads all twenty-nine course pages', () => {
+  it('loads all twenty-eight course pages', () => {
     const courses = contentLoader.getCoursePages();
-    expect(courses).toHaveLength(29);
-    expect(contentLoader.getTrainingCatalog()).toHaveLength(29);
+    expect(courses).toHaveLength(28);
+    expect(contentLoader.getTrainingCatalog()).toHaveLength(28);
   });
 
   it('resolves course pages by category and slug', () => {

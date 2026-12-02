@@ -9,79 +9,71 @@ export const valuesPageData = {
   slug: 'values',
   path: '/about/values',
   seo: {
-    title: 'Core Values | CKBHSE Limited',
+    title: 'Our Values | CKBHSE Limited',
     description:
-      'The core values that guide CKBHSE Limited — integrity, excellence, accountability, and partnership in every HSE engagement.',
+      'Integrity, Professionalism, Partnership, Accountability and Excellence guide every CKBHSE engagement.',
   },
   hero: {
-    badge: 'Core Values',
-    title: 'Values that define how we work',
+    badge: 'Our Values',
+    title: 'The standards that guide our work',
     description:
-      'Our values shape every client interaction, audit finding, training delivery, and advisory recommendation.',
+      'Our values shape how we advise clients and deliver consultancy support.',
   },
   breadcrumbs: [...aboutCrumb, { label: 'Core Values', href: '/about/values' }],
   sections: [
     {
       type: 'values',
-      title: 'Our Core Values',
+      title: 'Our Values',
       description:
-        'These principles are embedded in our consultancy methodology and consultant code of conduct.',
+        'These principles underpin our professional practice.',
       items: [
         {
           icon: 'Shield',
           title: 'Integrity',
           description:
-            'We provide honest, evidence-based advice — even when findings are difficult.',
+            'Providing honest, transparent and professional advice.',
           supportingStatement:
-            'Clients trust us because we tell the truth about compliance gaps and risks.',
+            'We give clear recommendations based on evidence and operational reality.',
         },
         {
           icon: 'Award',
-          title: 'Excellence',
+          title: 'Professionalism',
           description:
-            'We hold ourselves to the highest professional and technical standards.',
+            'Maintaining high standards of competence, quality and service delivery.',
           supportingStatement:
-            'Continuous CPD and peer review ensure our work meets board-level scrutiny.',
+            'Our work is structured, evidence-based and commercially aware.',
         },
         {
           icon: 'Users',
           title: 'Partnership',
           description:
-            'We work alongside your teams, not above them — building capability, not dependency.',
+            'Building collaborative relationships with our clients.',
           supportingStatement:
-            'Knowledge transfer is built into every engagement from day one.',
+            'We work alongside management teams, employees and contractors.',
         },
         {
           icon: 'Scale',
           title: 'Accountability',
           description:
-            'We take ownership of deliverables, timelines, and follow-through.',
+            'Promoting responsibility and ownership at every level.',
           supportingStatement:
-            'Clear scopes, defined milestones, and transparent reporting at every stage.',
+            'We help organisations strengthen oversight and clear ownership of HSE actions.',
         },
         {
-          icon: 'Leaf',
-          title: 'Stewardship',
+          icon: 'TrendingUp',
+          title: 'Excellence',
           description:
-            'We promote environmental responsibility and sustainable safety practices.',
+            'Striving for effective outcomes and continuous improvement.',
           supportingStatement:
-            'ESG considerations are integrated into our advisory approach.',
-        },
-        {
-          icon: 'Lightbulb',
-          title: 'Pragmatism',
-          description:
-            'Recommendations must be implementable within your operational context.',
-          supportingStatement:
-            'We balance regulatory rigour with practical, cost-effective solutions.',
+            'We help organisations move beyond minimum compliance towards stronger performance.',
         },
       ],
     },
   ],
   cta: {
     title: 'Experience our values in practice',
-    description: 'See why organisations choose CKBHSE for HSE consultancy.',
-    buttonLabel: 'Why Choose CKBHSE',
-    buttonHref: '/about/why-choose-us',
+    description: 'Book your free 15-minute initial consultation.',
+    buttonLabel: 'Contact CKBHSE',
+    buttonHref: '/contact',
   },
 } satisfies CorporatePageContent;

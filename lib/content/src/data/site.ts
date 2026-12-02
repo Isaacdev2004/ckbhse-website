@@ -3,9 +3,9 @@ import type { SiteConfig } from '../schemas/pages.js';
 export const siteConfigData = {
   brand: {
     name: 'CKBHSE Limited',
-    tagline: 'Safer workplaces. Stronger compliance. Better business.',
+    tagline: 'Managing Risk. Protecting People. Supporting Business Excellence.',
     description:
-      'Independent HSE consultancy providing specialist advisory, training and assurance services across the UK.',
+      'Independent Health, Safety and Environmental consultancy providing practical advice, management support and flexible on-site and remote solutions across the UK.',
   },
   contact: {
     email: 'info@ckbhse.co.uk',
@@ -26,23 +26,28 @@ export const siteConfigData = {
       children: [
         { label: 'All Services', href: '/services', available: true },
         {
-          label: 'Health & Safety Audits',
+          label: 'Health & Safety Management',
+          href: '/services/health-safety/safety-management-systems',
+          available: true,
+        },
+        {
+          label: 'HSE Auditing & Consultancy',
           href: '/services/health-safety/health-safety-audits',
           available: true,
         },
         {
-          label: 'Risk Assessments',
-          href: '/services/health-safety/risk-assessments',
+          label: 'ISO 45001 & ISO 14001',
+          href: '/services/iso-management/iso-45001',
           available: true,
         },
         {
-          label: 'ISO Certification',
-          href: '/services/iso-management/gap-analysis',
+          label: 'Retained HSE Support',
+          href: '/services/compliance-regulatory/competent-person-services',
           available: true,
         },
         {
-          label: 'Fire Risk Assessments',
-          href: '/services/health-safety/fire-risk-assessments',
+          label: 'Facilities & Building Compliance',
+          href: '/services/compliance-regulatory/facilities-building-compliance',
           available: true,
         },
       ],
@@ -100,6 +105,11 @@ export const siteConfigData = {
         { label: 'Mission', href: '/about/mission', available: true },
         { label: 'Vision', href: '/about/vision', available: true },
         { label: 'Core Values', href: '/about/values', available: true },
+        {
+          label: 'Leadership',
+          href: '/about/leadership',
+          available: true,
+        },
         {
           label: 'Why Choose CKBHSE',
           href: '/about/why-choose-us',

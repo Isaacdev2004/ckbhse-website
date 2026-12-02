@@ -75,7 +75,7 @@ export default function Home() {
                       size="lg"
                       className="text-base px-8 py-6 font-semibold group bg-primary text-primary-foreground border-primary hover:bg-primary/90"
                     >
-                      Book Free Consultation
+                      Book a Free 15-Minute Consultation
                       <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                     </Button>
                   </Link>
@@ -85,7 +85,7 @@ export default function Home() {
                       variant="outline"
                       className="text-base px-8 py-6 font-semibold bg-transparent text-secondary-foreground border-secondary-foreground/50 hover:bg-secondary-foreground/10 hover:text-secondary-foreground"
                     >
-                      Explore Services
+                      Explore Our Services
                     </Button>
                   </Link>
                 </div>
@@ -184,7 +184,7 @@ export default function Home() {
             <div className="text-center mt-12">
               <Link href="/services" data-testid="link-view-all-services">
                 <Button size="lg" variant="outline" className="group">
-                  View All Services
+                  Explore Our Services
                   <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </Link>
@@ -250,7 +250,7 @@ export default function Home() {
                 size="lg"
                 className="text-lg px-10 py-6 font-semibold group"
               >
-                Get Started Today
+                Contact CKBHSE
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Button>
             </Link>

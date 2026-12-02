@@ -11,77 +11,34 @@ export const visionPageData = {
   seo: {
     title: 'Our Vision | CKBHSE Limited',
     description:
-      'CKBHSE Limited vision for the future of HSE consultancy — innovation, leadership, and sustainable safety excellence across UK industries.',
+      'To become a trusted and recognised HSE consultancy, valued for professional expertise, practical solutions and lasting improvements in organisational HSE performance.',
   },
   hero: {
-    badge: 'Vision',
-    title: 'Leading the future of HSE excellence',
+    badge: 'Our Vision',
+    title: 'Trusted expertise. Lasting improvement.',
     description:
-      'We envision a UK business landscape where every organisation treats health, safety, and environment as strategic priorities — supported by expert advisory and modern compliance tools.',
+      'Our vision is to be valued for practical solutions that strengthen organisational health, safety and environmental performance.',
   },
   breadcrumbs: [...aboutCrumb, { label: 'Vision', href: '/about/vision' }],
   sections: [
     {
       type: 'quote',
-      text: 'To be the UK consultancy of choice for organisations that demand rigorous HSE advisory, accredited training, and technology-enabled compliance assurance.',
+      text: 'To become a trusted and recognised HSE consultancy, valued for professional expertise, practical solutions and lasting improvements in organisational health, safety and environmental performance.',
+      attribution: 'CKBHSE Limited',
     },
     {
       type: 'prose',
-      title: 'Vision Statement',
+      title: 'How we pursue this vision',
       paragraphs: [
-        'CKBHSE Limited aims to set the benchmark for premium HSE consultancy in the United Kingdom — combining deep regulatory expertise with innovation, accessibility, and measurable client impact.',
-      ],
-    },
-    {
-      type: 'prose',
-      title: 'Future Direction',
-      paragraphs: [
-        'We are expanding our digital client platform, knowledge resources, and sector-specific advisory capabilities to support organisations through regulatory change, ESG reporting, and evolving workforce expectations.',
-        'Our roadmap prioritises scalable delivery models that maintain the personal, senior-level engagement our clients expect.',
-      ],
-    },
-    {
-      type: 'features',
-      title: 'Innovation Strategy',
-      description:
-        'Technology and methodology investments that enhance client outcomes.',
-      items: [
-        {
-          icon: 'Lightbulb',
-          title: 'Digital Compliance Tools',
-          description:
-            'Integrating audit platforms and dashboards for real-time visibility of HSE performance.',
-        },
-        {
-          icon: 'BookOpen',
-          title: 'Knowledge Hub Expansion',
-          description:
-            'Building accessible guidance, templates, and regulatory updates for client teams.',
-        },
-        {
-          icon: 'TrendingUp',
-          title: 'Data-driven Assurance',
-          description:
-            'Using analytics to identify trends, prioritise interventions, and demonstrate ROI.',
-        },
-      ],
-    },
-    {
-      type: 'list',
-      title: 'Industry Leadership Goals',
-      items: [
-        'Recognised thought leadership in UK HSE regulatory developments',
-        'Expanded accredited training portfolio aligned to emerging competencies',
-        'Partnerships with technology and industry bodies that raise standards sector-wide',
-        'Continued investment in consultant qualifications and CPD',
+        'We focus on proportionate advice, collaborative working and continuous improvement — helping organisations move beyond minimum compliance towards stronger HSE performance.',
       ],
     },
   ],
   cta: {
-    title: 'Join us on the journey',
+    title: 'Partner with CKBHSE',
     description:
-      'Explore careers at CKBHSE or partner with our consultancy team.',
-    buttonLabel: 'View Careers',
-    buttonHref: '/careers',
+      'Discuss how we can support your organisation.',
+    buttonLabel: 'Book a Consultation',
+    buttonHref: '/contact',
   },
 } satisfies CorporatePageContent;

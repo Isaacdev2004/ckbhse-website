@@ -3,6 +3,7 @@ import { aboutPageData } from './about.js';
 import { missionPageData } from './mission.js';
 import { visionPageData } from './vision.js';
 import { valuesPageData } from './values.js';
+import { leadershipPageData } from './leadership.js';
 import { whyChooseUsPageData } from './why-choose-us.js';
 import { governancePageData } from './governance.js';
 import { sustainabilityPageData } from './sustainability.js';
@@ -16,6 +17,7 @@ export const corporatePageRegistry: CorporatePageContent[] = [
   missionPageData,
   visionPageData,
   valuesPageData,
+  leadershipPageData,
   whyChooseUsPageData,
   governancePageData,
   sustainabilityPageData,

@@ -4,21 +4,27 @@ export const environmentalServices = [
   defineService({
     slug: 'environmental-compliance',
     category: 'environmental',
-    title: 'Environmental Compliance',
+    title: 'Environmental Management',
     subtitle:
-      'Ensure your operations meet UK environmental regulations and permit conditions.',
+      'Managing Environmental Responsibilities. Supporting Sustainable Operations.',
     icon: 'Leaf',
     summary:
-      'Environmental compliance advisory covering permits, pollution prevention, and regulatory liaison with the Environment Agency.',
+      'Environmental compliance, environmental management systems and support to improve environmental performance and sustainability.',
     overview: [
-      'Navigating environmental regulation requires specialist knowledge. We help you understand obligations and maintain compliant operations.',
-      'Support includes permit applications, compliance audits, and improvement planning.',
+      'We help organisations manage environmental responsibilities through practical compliance support, management systems and performance improvement.',
+      'Support ranges from environmental compliance assessments and aspects and impacts reviews through to EMS development and improvement planning.',
     ],
     objectives: [
-      'Map applicable environmental legislation and permit conditions',
-      'Assess current compliance status and gaps',
-      'Develop improvement plans and monitoring regimes',
-      'Support Environment Agency and local authority engagement',
+      'Environmental management system development',
+      'ISO 14001 implementation support',
+      'Environmental compliance assessments',
+      'Aspects and impacts assessment',
+      'Environmental policies and procedures',
+      'Environmental risk assessments',
+      'Waste and resource efficiency support',
+      'Permit compliance support',
+      'Performance monitoring',
+      'Improvement planning',
     ],
     keyBenefits: [
       benefit(

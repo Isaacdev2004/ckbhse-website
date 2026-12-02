@@ -203,26 +203,33 @@ export const complianceRegulatoryServices = [
   defineService({
     slug: 'competent-person-services',
     category: 'compliance-regulatory',
-    title: 'Competent Person Services',
-    subtitle:
-      'Retained competent person advisory for health, safety, and fire.',
+    title: 'Retained HSE Consultancy & Ongoing Management Support',
+    subtitle: 'Your External HSE Partner. Ongoing Professional Support.',
     icon: 'BadgeCheck',
     summary:
-      'Competent person services providing ongoing HSE advisory access without full-time internal resource.',
+      'Flexible ongoing professional HSE support through retained consultancy arrangements — specialist expertise without a full-time in-house resource.',
     overview: [
-      'Many organisations require competent person support but cannot justify a full-time appointment. Our retained service fills that gap.',
+      'Many organisations need ongoing HSE expertise but cannot justify a full-time in-house appointment. Our retained consultancy fills that gap.',
+      'As your external HSE partner, we provide scheduled and responsive support covering advice, compliance reviews, documentation, inspections and management reporting.',
     ],
     objectives: [
-      'Provide named competent person advisory cover',
-      'Support policy, risk assessment, and incident response',
-      'Attend site as required under retainer terms',
-      'Liaise with regulators on your behalf when needed',
+      'Ongoing HSE advice',
+      'Regular compliance reviews',
+      'Policy and procedure management',
+      'Risk assessment reviews',
+      'Inspections and audits',
+      'Incident investigation support',
+      'Contractor management advice',
+      'Environmental compliance support',
+      'Management reporting',
+      'Regulatory and operational change support',
+      'Scheduled on-site visits and remote consultations',
     ],
     keyBenefits: [
       benefit(
         'BadgeCheck',
         'Qualified Cover',
-        'IOSH/NEBOSH qualified competent person advisory.',
+        'Professional HSE advisory from experienced consultants.',
       ),
       benefit(
         'Clock',
@@ -240,7 +247,59 @@ export const complianceRegulatoryServices = [
     featured: true,
     relatedServices: [
       { category: 'health-safety', slug: 'health-safety-audits' },
-      { category: 'compliance-regulatory', slug: 'legal-compliance-reviews' },
+      { category: 'compliance-regulatory', slug: 'facilities-building-compliance' },
+    ],
+  }),
+  defineService({
+    slug: 'facilities-building-compliance',
+    category: 'compliance-regulatory',
+    title: 'Facilities & Building Compliance Management',
+    subtitle:
+      'Maintaining Safe, Compliant and Effective Working Environments.',
+    icon: 'Building2',
+    summary:
+      'Support with facilities management, statutory compliance, building safety, maintenance oversight and infrastructure-related responsibilities.',
+    overview: [
+      'Facilities and building compliance requires ongoing oversight of statutory duties, maintenance arrangements and contractor activity.',
+      'We help organisations maintain safe, compliant and effective working environments through structured reviews, documentation support and practical management advice.',
+    ],
+    objectives: [
+      'Facilities compliance reviews',
+      'Statutory inspection and maintenance oversight',
+      'Building compliance support',
+      'Contractor and maintenance management',
+      'Planned preventive maintenance (PPM) oversight',
+      'Compliance documentation',
+      'Capital works and project compliance',
+      'Facilities risk assessments',
+      'Infrastructure and operational compliance reviews',
+    ],
+    keyBenefits: [
+      benefit(
+        'Building2',
+        'Building Assurance',
+        'Clear oversight of facilities and statutory compliance duties.',
+      ),
+      benefit(
+        'ShieldCheck',
+        'Statutory Confidence',
+        'Support with inspection, maintenance and compliance evidence.',
+      ),
+      benefit(
+        'ClipboardList',
+        'Practical Management',
+        'Proportionate arrangements for day-to-day facilities operations.',
+      ),
+    ],
+    industrySlugs: ['retail', 'healthcare', 'manufacturing', 'construction'],
+    regulations: [
+      'Health and Safety at Work etc. Act 1974',
+      'Workplace (Health, Safety and Welfare) Regulations 1992',
+    ],
+    featured: true,
+    relatedServices: [
+      { category: 'compliance-regulatory', slug: 'competent-person-services' },
+      { category: 'health-safety', slug: 'health-safety-audits' },
     ],
   }),
 ];

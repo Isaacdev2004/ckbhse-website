@@ -4,21 +4,27 @@ export const healthSafetyServices = [
   defineService({
     slug: 'health-safety-audits',
     category: 'health-safety',
-    title: 'Health & Safety Audits',
+    title: 'HSE Auditing & Consultancy',
     subtitle:
-      'Independent workplace audits assessing HSE compliance, hazard control, and management system effectiveness.',
+      'Independent Assessment. Clear Recommendations. Measurable Improvement.',
     icon: 'Shield',
     summary:
-      'Comprehensive health and safety audits to identify compliance gaps, prioritise risk reduction, and strengthen your safety management approach.',
+      'Independent compliance audits, workplace inspections, management system reviews and practical improvement recommendations.',
     overview: [
-      'Our health and safety audits provide an independent assessment of your workplace against UK HSE requirements and industry best practice.',
-      'Audits cover policy, procedures, site conditions, documentation, and leadership engagement — delivering a defensible compliance position.',
+      'Our HSE auditing and consultancy services provide an independent assessment of your workplace, management arrangements and compliance position.',
+      'We combine structured audits, inspections and management system reviews with clear recommendations that support measurable improvement.',
     ],
     objectives: [
-      'Assess compliance with Health and Safety at Work etc. Act 1974 and relevant regulations',
-      'Identify hazards and evaluate the effectiveness of existing controls',
-      'Benchmark performance against sector standards and best practice',
-      'Provide prioritised recommendations with clear ownership and timelines',
+      'Health and safety compliance audits',
+      'Environmental compliance audits',
+      'Workplace inspections',
+      'HSE management system audits',
+      'ISO gap assessments',
+      'Contractor compliance reviews',
+      'Legal compliance assessments',
+      'HSE performance reviews',
+      'Corrective action planning',
+      'Management reporting',
     ],
     keyBenefits: [
       benefit(
@@ -29,7 +35,7 @@ export const healthSafetyServices = [
       benefit(
         'Eye',
         'Independent Assurance',
-        'Objective assessment from qualified IOSH and NEBOSH consultants.',
+        'Objective assessment from qualified HSE consultants.',
       ),
       benefit(
         'ClipboardList',
@@ -48,26 +54,37 @@ export const healthSafetyServices = [
       { category: 'health-safety', slug: 'workplace-inspections' },
       { category: 'compliance-regulatory', slug: 'compliance-audits' },
     ],
-    keywords: ['health and safety audit', 'HSE audit', 'workplace compliance'],
+    keywords: [
+      'HSE auditing',
+      'health and safety audit',
+      'HSE consultancy',
+      'workplace compliance',
+    ],
   }),
   defineService({
     slug: 'risk-assessments',
     category: 'health-safety',
-    title: 'Risk Assessments & RAMS',
+    title: 'Risk Assessments & Method Statements',
     subtitle:
-      'Task-specific risk assessments and method statements tailored to your operations and regulatory obligations.',
+      'Identifying Hazards. Controlling Risks. Promoting Safe Working.',
     icon: 'FileCheck',
     summary:
-      'Professional risk assessments and RAMS development to control workplace hazards and satisfy CDM, PUWER, and general HSE duties.',
+      'Practical risk assessments, method statements and safe systems of work tailored to your operational activities.',
     overview: [
-      'We deliver general, task-specific, and COSHH-aligned risk assessments that reflect how work is actually performed on site.',
-      'Method statements and RAMS packages support contractors, principal contractors, and in-house teams with clear, auditable safety planning.',
+      'We deliver general, task-specific and specialist risk assessments that reflect how work is actually performed.',
+      'Method statements and safe systems of work support your teams with clear, practical controls that promote safe working.',
     ],
     objectives: [
-      'Identify hazards and evaluate risk for people affected by your work',
-      'Define proportionate control measures aligned to hierarchy of control',
-      'Produce RAMS suitable for client, principal contractor, and site approval',
-      'Support competence records and briefing requirements',
+      'General workplace risk assessments',
+      'Task-specific risk assessments',
+      'COSHH assessments',
+      'Manual handling assessments',
+      'Fire risk assessment support',
+      'DSE assessments',
+      'Method statements',
+      'Safe systems of work',
+      'Operational risk reviews',
+      'Review of existing controls',
     ],
     keyBenefits: [
       benefit(
@@ -83,7 +100,7 @@ export const healthSafetyServices = [
       benefit(
         'Clock',
         'Fast Turnaround',
-        'Critical RAMS delivered within agreed SLA windows.',
+        'Critical assessments and method statements delivered within agreed timelines.',
       ),
     ],
     industrySlugs: ['construction', 'manufacturing', 'logistics', 'oil-gas'],
@@ -146,21 +163,24 @@ export const healthSafetyServices = [
   defineService({
     slug: 'accident-investigation',
     category: 'health-safety',
-    title: 'Accident Investigation',
-    subtitle:
-      'Rigorous investigation of accidents and near-misses with root cause analysis and corrective action planning.',
+    title: 'Incident Investigation & Root Cause Analysis',
+    subtitle: 'Learning From Incidents. Preventing Recurrence.',
     icon: 'AlertCircle',
     summary:
-      'Professional incident investigation supporting RIDDOR compliance, regulatory liaison, and prevention of recurrence.',
+      'Structured incident investigations, root cause analysis and corrective action planning to prevent recurrence and improve safety performance.',
     overview: [
-      'When incidents occur, rapid, structured investigation is essential to protect people and demonstrate due diligence.',
-      'Our investigators apply recognised techniques to establish root causes and recommend sustainable corrective actions.',
+      'When incidents occur, structured investigation is essential to protect people, demonstrate due diligence and prevent recurrence.',
+      'We apply recognised investigation techniques to establish root causes and recommend practical corrective and preventive actions.',
     ],
     objectives: [
-      'Secure and preserve evidence in accordance with best practice',
-      'Determine immediate, underlying, and root causes',
-      'Support RIDDOR reporting and regulatory communication where required',
-      'Develop corrective and preventive action plans',
+      'Workplace incident investigations',
+      'Near-miss investigations',
+      'Root cause analysis',
+      'Incident trend reviews',
+      'Corrective and preventive action planning',
+      'Investigation reports',
+      'Management improvement recommendations',
+      'Review of existing risk controls',
     ],
     keyBenefits: [
       benefit(
@@ -193,21 +213,27 @@ export const healthSafetyServices = [
   defineService({
     slug: 'safety-management-systems',
     category: 'health-safety',
-    title: 'Safety Management Systems',
+    title: 'Health & Safety Management',
     subtitle:
-      'Design and implementation of integrated safety management systems aligned to ISO 45001 and HSE expectations.',
+      'Protecting Your Workforce. Strengthening Your Safety Management.',
     icon: 'ClipboardList',
     summary:
-      'Build robust safety management systems with policies, procedures, performance monitoring, and continuous improvement.',
+      'Practical health and safety advice, management systems, policies, procedures and compliance support to help protect your workforce and meet legal responsibilities.',
     overview: [
-      'We help organisations move from reactive compliance to proactive safety leadership through structured management systems.',
-      'Systems are tailored to your size, risk profile, and certification ambitions.',
+      'We help organisations strengthen health and safety management through practical advice, clear policies and effective management systems.',
+      'Support is tailored to your size, risk profile and operational needs — from foundational compliance through to stronger safety leadership.',
     ],
     objectives: [
-      'Define safety policy, roles, and responsibilities',
-      'Document procedures for key risk activities',
-      'Establish monitoring, review, and improvement cycles',
-      'Align with ISO 45001 where certification is a goal',
+      'Policy development and review',
+      'Management systems',
+      'Regulatory compliance assessments',
+      'Workplace risk assessments',
+      'Safe systems of work',
+      'Method statements',
+      'Contractor health and safety management',
+      'Workplace inspections',
+      'Management advice',
+      'Safety leadership',
     ],
     keyBenefits: [
       benefit(
@@ -217,13 +243,13 @@ export const healthSafetyServices = [
       ),
       benefit(
         'Award',
-        'Certification Ready',
-        'Pathway to ISO 45001 alignment and certification.',
+        'Compliance Confidence',
+        'Practical arrangements that support legal duties and audit readiness.',
       ),
       benefit(
         'Users',
         'Culture Enablement',
-        'Systems that support behaviour and leadership, not just paperwork.',
+        'Systems and advice that support behaviour and leadership, not just paperwork.',
       ),
     ],
     industrySlugs: ['manufacturing', 'construction', 'healthcare', 'retail'],
@@ -231,6 +257,7 @@ export const healthSafetyServices = [
       'ISO 45001:2018 Occupational Health and Safety Management Systems',
       'Health and Safety at Work etc. Act 1974',
     ],
+    featured: true,
     relatedServices: [
       { category: 'iso-management', slug: 'iso-45001' },
       { category: 'health-safety', slug: 'safety-policies-procedures' },
@@ -241,19 +268,23 @@ export const healthSafetyServices = [
     category: 'health-safety',
     title: 'CDM Consultancy',
     subtitle:
-      'CDM 2015 compliance support for clients, principal designers, and principal contractors.',
+      'Supporting Safe Construction Projects and Effective Compliance.',
     icon: 'Building2',
     summary:
-      'Expert CDM consultancy including pre-construction information, construction phase plans, and duty holder support.',
+      'Support with Construction (Design and Management) Regulations 2015, including client duties, project arrangements and contractor coordination.',
     overview: [
-      'Construction projects require clear CDM coordination and documentation. We support all duty holders with practical, compliant solutions.',
-      'Our consultants have extensive experience on Tier 1 and SME construction projects across the UK.',
+      'Construction projects require clear CDM arrangements, competent duty holder support and robust documentation.',
+      'We support clients, principal contractors and contractors with practical CDM 2015 compliance, including PCI and CPP reviews, construction risk management and contractor coordination.',
     ],
     objectives: [
-      'Advise on CDM duty holder responsibilities',
-      'Develop and review pre-construction information',
-      'Support construction phase plan development',
-      'Coordinate design and construction H&S integration',
+      'CDM 2015 client duties support',
+      'Pre-construction information (PCI) reviews',
+      'Construction phase plan (CPP) reviews',
+      'Principal contractor and contractor support',
+      'Construction risk management',
+      'Contractor coordination',
+      'Documentation reviews',
+      'CDM compliance assessments',
     ],
     keyBenefits: [
       benefit(

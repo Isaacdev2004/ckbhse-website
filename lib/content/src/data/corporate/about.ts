@@ -4,15 +4,15 @@ export const aboutPageData = {
   slug: 'about',
   path: '/about',
   seo: {
-    title: 'About CKBHSE Limited | UK HSE Consultancy',
+    title: 'About CKBHSE Limited | Professional HSE Consultancy',
     description:
-      'CKBHSE Limited is an independent Health, Safety and Environment (HSE) consultancy providing specialist support to organisations across the UK.',
+      'CKBHSE Limited is an independent Health, Safety and Environmental consultancy providing professional advice, management support and practical solutions across a range of industries.',
   },
   hero: {
-    badge: 'About CKBHSE',
-    title: 'Safer workplaces. Stronger compliance. Better business.',
+    badge: 'About CKBHSE Limited',
+    title: 'Professional Expertise. Practical Solutions. Trusted HSE Support.',
     description:
-      'CKBHSE Limited is an independent Health, Safety and Environment (HSE) consultancy providing specialist support to organisations across the UK.',
+      'CKBHSE Limited is an independent Health, Safety and Environmental consultancy providing professional advice, management support and practical solutions to organisations across a range of industries.',
   },
   breadcrumbs: [
     { label: 'Home', href: '/' },
@@ -21,52 +21,110 @@ export const aboutPageData = {
   sections: [
     {
       type: 'prose',
-      title: 'Company Overview',
+      title: 'About CKBHSE Limited',
       paragraphs: [
-        'CKBHSE Limited is an independent Health, Safety and Environment (HSE) consultancy providing specialist support to organisations across the UK.',
-        'We work across sectors including construction, manufacturing, engineering, logistics, energy and healthcare, helping organisations manage risk, strengthen regulatory compliance and improve health, safety and environmental performance.',
-        'Our approach combines regulatory expertise with extensive operational experience, ensuring our advice is technically robust, practical, proportionate and achievable.',
+        'We work with businesses of all sizes, from SMEs to large organisations, helping them navigate regulatory requirements, manage operational risks and develop effective management systems.',
+        'Our services are designed around the understanding that every organisation has different requirements. Some need specialist support for a particular project or compliance challenge, while others require an ongoing HSE partner to help manage their responsibilities.',
+        'We provide both on-site and remote consultancy, offering flexible arrangements that respond to the needs of our clients.',
       ],
     },
     {
       type: 'prose',
-      title: 'Our Story',
+      title: 'Our Experience',
       paragraphs: [
-        'CKBHSE was founded by experienced HSE professionals with a clear purpose: to provide organisations with practical, commercially aware HSE support that goes beyond generic compliance advice.',
-        'Having worked within complex and highly regulated environments, our consultants understand the challenges organisations face in translating legislation, standards and corporate requirements into effective day-to-day practice.',
-        'CKBHSE brings this experience together to provide consultancy, assurance and training that supports operational teams, managers and senior leaders.',
+        'Our consultancy is built on senior-level experience in Health, Safety, Environmental and Facilities Management within complex industrial and operational environments.',
+        'Our experience includes working within the aerospace, manufacturing and engineering sectors, where effective risk management, regulatory compliance, environmental performance and operational continuity are critical.',
+        'We bring a practical understanding of the challenges faced by organisations operating in demanding environments.',
+      ],
+    },
+    {
+      type: 'list',
+      title: 'Our areas of expertise include',
+      items: [
+        'Strategic development and implementation of HSE management systems.',
+        'ISO 45001 implementation and ISO 14001 management system readiness.',
+        'Health, safety and environmental compliance across operational sites.',
+        'Risk management and incident reduction strategies.',
+        'Environmental management and permit compliance.',
+        'Facilities management and building compliance.',
+        'Contractor management and operational safety.',
+        'Capital projects, budget management and resource planning.',
+        'HSE auditing, performance monitoring and continuous improvement.',
+        'Leadership, stakeholder engagement and management oversight.',
       ],
     },
     {
       type: 'prose',
-      title: 'Our Expertise',
+      title: 'Operational understanding',
       paragraphs: [
-        'CKBHSE is built on extensive professional experience across diverse and demanding industries.',
-        'Our expertise spans health and safety management, environmental compliance, risk management, DSEAR, incident investigation, auditing, contractor safety, workplace inspections, training and the development and implementation of effective HSE management systems.',
-        'We continue to strengthen our methodologies, technical knowledge and industry insight to ensure clients receive responsive, practical and dependable HSE support.',
-      ],
-    },
-    {
-      type: 'quote',
-      text: 'Safety is not simply a department — it is a leadership discipline that protects people, reputation and performance.',
-      attribution: 'CKBHSE',
-    },
-    {
-      type: 'prose',
-      title: 'Our Philosophy',
-      paragraphs: [
-        'We believe effective HSE management should enable better business, not create unnecessary bureaucracy.',
-        'Our approach balances regulatory compliance with operational reality. We work with clients to develop solutions that are proportionate, practical and measurable — helping organisations move beyond simply meeting requirements towards stronger systems, greater accountability and sustainable improvement.',
+        'This experience enables us to deliver advice that is commercially informed, technically sound and grounded in the realities of business operations.',
       ],
     },
     {
       type: 'prose',
-      title: 'Why CKBHSE Exists',
+      title: 'Our Approach',
       paragraphs: [
-        'Organisations operate within an increasingly complex environment of regulatory requirements, supply-chain pressures, workforce expectations and corporate accountability.',
-        'Navigating these responsibilities requires more than policies and paperwork.',
-        'CKBHSE exists to provide clear, competent and practical HSE expertise that helps organisations understand their obligations, manage risk effectively and demonstrate robust compliance.',
-        'Whether supporting a specific project, undertaking an audit, investigating an incident, strengthening environmental compliance or providing ongoing HSE advisory support, our objective is simple: to help clients protect their people, strengthen their organisations and operate with confidence.',
+        'We believe that successful HSE management must be integrated into everyday business operations.',
+        'Our approach is based on understanding your organisation, identifying its specific challenges and developing solutions that are practical, proportionate and sustainable.',
+        'Our focus is on delivering meaningful improvements rather than simply producing documentation.',
+      ],
+    },
+    {
+      type: 'features',
+      title: 'How we work with clients',
+      description:
+        'We work in partnership with clients through five key stages.',
+      items: [
+        {
+          icon: 'Compass',
+          title: '1. Understand',
+          description:
+            'We take time to understand your organisation, activities, operational risks and existing compliance arrangements.',
+        },
+        {
+          icon: 'Eye',
+          title: '2. Assess',
+          description:
+            'We identify compliance gaps, areas of concern and opportunities to strengthen existing systems and processes.',
+        },
+        {
+          icon: 'Lightbulb',
+          title: '3. Develop',
+          description:
+            'We recommend and develop tailored solutions, management arrangements and appropriate risk controls.',
+        },
+        {
+          icon: 'Handshake',
+          title: '4. Implement',
+          description:
+            'We provide practical support to help embed improvements into your organisation’s operations.',
+        },
+        {
+          icon: 'TrendingUp',
+          title: '5. Review and Improve',
+          description:
+            'We monitor progress, review effectiveness and support continual improvement.',
+        },
+      ],
+    },
+    {
+      type: 'prose',
+      title: 'Flexible Support for Every Organisation',
+      paragraphs: [
+        'We recognise that businesses have different levels of internal expertise and resources.',
+        'For organisations without a dedicated HSE professional, we can provide ongoing retained support to help manage their health, safety and environmental responsibilities.',
+        'For larger organisations with established teams, we can provide additional specialist expertise, independent auditing, project support and management system improvements.',
+      ],
+    },
+    {
+      type: 'list',
+      title: 'Our flexible service delivery includes',
+      items: [
+        'On-site consultancy and workplace assessments.',
+        'Remote HSE advice and management support.',
+        'Project-specific consultancy.',
+        'Independent audits and compliance reviews.',
+        'Ongoing retained HSE arrangements.',
       ],
     },
     {
@@ -78,18 +136,18 @@ export const aboutPageData = {
     },
     {
       type: 'cta',
-      title: 'Ready to talk about your HSE priorities?',
+      title: 'Meet our Managing Director',
       description:
-        'Contact our team to discuss advisory, training or assurance support for your organisation.',
-      buttonLabel: 'Book Consultation',
-      buttonHref: '/contact',
+        'Learn more about Opurum Okwu, Managing Director and Principal Health, Safety & Environmental Consultant.',
+      buttonLabel: 'View Leadership Profile',
+      buttonHref: '/about/leadership',
     },
   ],
   cta: {
-    title: 'Partner with CKBHSE',
+    title: 'Let’s discuss your HSE requirements',
     description:
-      'Safer workplaces. Stronger compliance. Better business. Speak with us about your requirements.',
-    buttonLabel: 'Contact Our Team',
+      'Book your free 15-minute initial consultation with CKBHSE.',
+    buttonLabel: 'Contact CKBHSE',
     buttonHref: '/contact',
   },
 } satisfies CorporatePageContent;

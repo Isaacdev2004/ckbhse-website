@@ -21,8 +21,8 @@ describe('coursePageSchema', () => {
     expect(new Set(paths).size).toBe(paths.length);
   });
 
-  it('registers 29 courses across six categories', () => {
-    expect(trainingPageRegistry).toHaveLength(29);
+  it('registers 28 courses across six categories', () => {
+    expect(trainingPageRegistry).toHaveLength(28);
     const categories = new Set(trainingPageRegistry.map((p) => p.category));
     expect(categories.size).toBe(6);
   });
