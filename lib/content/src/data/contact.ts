@@ -104,7 +104,7 @@ export const contactPageData = {
     submittingLabel: 'Sending…',
     successTitle: 'Thank You!',
     successMessage:
-      'We have received your enquiry and will contact you within one working day to arrange your free 15-minute initial consultation.',
+      'Thank you. If your email app opened, please send the message to complete your request. Otherwise email info@ckbhse.co.uk or call 07454 957496. We aim to respond within one working day.',
     disclaimer:
       'By submitting this form, you acknowledge that you have read our Privacy Notice. CKBHSE Limited will use the information you provide to respond to your enquiry and arrange your initial consultation. We will handle your personal information in accordance with applicable UK data protection law.',
   },

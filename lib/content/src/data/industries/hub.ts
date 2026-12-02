@@ -98,29 +98,12 @@ export const industriesHubPageData = {
       },
     ],
   },
-  featuredCaseStudies: [
-    {
-      slug: 'cdm-london-development',
-      title: 'CDM London Development',
-      href: '/case-studies/construction/cdm-london-development',
-    },
-    {
-      slug: 'iso-45001-certification',
-      title: 'Manufacturing ISO 45001 Certification',
-      href: '/case-studies/manufacturing/iso-45001-certification',
-    },
-  ],
+  featuredCaseStudies: [],
   relatedResources: [
     {
       slug: 'knowledge-hub',
       title: 'Knowledge Centre',
       href: '/resources',
-      available: true,
-    },
-    {
-      slug: 'case-studies',
-      title: 'Case Studies',
-      href: '/case-studies',
       available: true,
     },
     {

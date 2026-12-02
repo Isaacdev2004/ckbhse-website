@@ -107,13 +107,6 @@ export const constructionIndustry = defineIndustry({
       href: '/training/health-safety/nebosh-general-certificate',
     },
   ],
-  relevantCaseStudies: [
-    {
-      slug: 'cdm-london-development',
-      title: 'CDM London Development',
-      href: '/case-studies/construction/cdm-london-development',
-    },
-  ],
   standards: [
     'ISO 45001:2018',
     'BS 5975 Temporary Works',

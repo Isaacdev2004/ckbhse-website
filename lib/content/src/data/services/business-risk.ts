@@ -245,12 +245,5 @@ export const businessRiskServices = [
       { category: 'environmental', slug: 'sustainability-planning' },
       { category: 'environmental', slug: 'carbon-reduction' },
     ],
-    relatedCaseStudies: [
-      {
-        slug: 'iso-45001-certification',
-        title: 'Manufacturing ISO 45001 Certification',
-        href: '/case-studies/manufacturing/iso-45001-certification',
-      },
-    ],
   }),
 ];

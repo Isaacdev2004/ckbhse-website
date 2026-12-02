@@ -9,8 +9,8 @@ export const siteConfigData = {
   },
   contact: {
     email: 'info@ckbhse.co.uk',
-    phone: '01902 908593',
-    phoneHref: 'tel:+441902908593',
+    phone: '07454 957496',
+    phoneHref: 'tel:+447454957496',
     location:
       '11 Henley Street, Mataab Business Centre, Birmingham, England, B11 1JB',
   },
@@ -82,9 +82,6 @@ export const siteConfigData = {
       href: '/resources',
       children: [
         { label: 'Knowledge Centre', href: '/resources', available: true },
-        { label: 'Case Studies', href: '/case-studies', available: true },
-        { label: 'Testimonials', href: '/testimonials', available: true },
-        { label: 'Client Success', href: '/client-success', available: true },
         { label: 'Guides', href: '/resources?type=guides', available: true },
         {
           label: 'Downloads',
@@ -103,7 +100,6 @@ export const siteConfigData = {
         { label: 'Mission', href: '/about/mission', available: true },
         { label: 'Vision', href: '/about/vision', available: true },
         { label: 'Core Values', href: '/about/values', available: true },
-        { label: 'Leadership', href: '/about/leadership', available: true },
         {
           label: 'Why Choose CKBHSE',
           href: '/about/why-choose-us',
@@ -130,7 +126,6 @@ export const siteConfigData = {
           href: '/about/health-safety-commitment',
           available: true,
         },
-        { label: 'Offices', href: '/about/offices', available: false },
       ],
     },
     {

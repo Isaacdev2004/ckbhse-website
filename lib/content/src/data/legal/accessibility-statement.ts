@@ -66,7 +66,7 @@ export const accessibilityStatementData = {
       ],
       items: [
         'Email: info@ckbhse.co.uk',
-        'Phone: 01902 908593',
+        'Phone: 07454 957496',
         'Post: CKBHSE Limited, 11 Henley Street, Mataab Business Centre, Birmingham, England, B11 1JB',
       ],
     },

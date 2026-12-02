@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Mail, Phone, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { Link } from 'wouter';
 import { submitContactEnquiry } from '@workspace/api-client-react';
 import { Button } from '@workspace/ui/components/button';
@@ -58,6 +58,25 @@ export default function Contact() {
       setForm((current) => ({ ...current, [field]: value }));
     };
 
+  const openMailtoEnquiry = (selectedService: string) => {
+    const lines = [
+      `Name: ${form.firstName} ${form.lastName}`,
+      `Email: ${form.email}`,
+      form.phone ? `Telephone: ${form.phone}` : null,
+      `Company: ${form.company}`,
+      `How can we help: ${selectedService}`,
+      '',
+      'Requirements:',
+      form.message,
+    ].filter(Boolean);
+
+    const subject = encodeURIComponent(
+      `Free consultation request — ${form.company}`,
+    );
+    const body = encodeURIComponent(lines.join('\n'));
+    window.location.href = `mailto:${siteConfig.contact.email}?subject=${subject}&body=${body}`;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
@@ -78,17 +97,15 @@ export default function Contact() {
         serviceInterest: selectedService,
         message: form.message,
       });
-
-      setSubmitted(true);
-      setForm(initialFormState);
-      setTimeout(() => setSubmitted(false), 5000);
     } catch {
-      setErrorMessage(
-        'We could not send your enquiry. Please try again or contact us by phone or email.',
-      );
-    } finally {
-      setSubmitting(false);
+      // API may be unavailable (e.g. suspended host). Fall back to email client.
+      openMailtoEnquiry(selectedService);
     }
+
+    setSubmitted(true);
+    setForm(initialFormState);
+    setTimeout(() => setSubmitted(false), 8000);
+    setSubmitting(false);
   };
 
   const [disclaimerBefore, disclaimerAfter] =
@@ -134,7 +151,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground mb-1">
-                        Phone
+                        Mobile
                       </h3>
                       <a
                         href={siteConfig.contact.phoneHref}
@@ -161,25 +178,6 @@ export default function Contact() {
                       >
                         {siteConfig.contact.email}
                       </a>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <MapPin className="w-6 h-6 text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-foreground mb-1">
-                        Registered Address
-                      </h3>
-                      <p className="text-muted-foreground">
-                        {content.office.lines.map((line, index) => (
-                          <span key={index}>
-                            {line}
-                            {index < content.office.lines.length - 1 && <br />}
-                          </span>
-                        ))}
-                      </p>
                     </div>
                   </div>
                 </div>
@@ -439,24 +437,6 @@ export default function Contact() {
           </div>
         </PageContainer>
       </section>
-
-      <SectionReveal className="py-20 bg-muted/30">
-        <PageContainer>
-          <div className="bg-card border border-card-border rounded-2xl overflow-hidden">
-            <div className="aspect-video bg-muted flex items-center justify-center">
-              <div className="text-center">
-                <MapPin className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-                <p className="text-lg font-semibold text-foreground mb-2">
-                  {content.office.mapLabel}
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  {content.office.mapAddress}
-                </p>
-              </div>
-            </div>
-          </div>
-        </PageContainer>
-      </SectionReveal>
     </PageShell>
   );
 }

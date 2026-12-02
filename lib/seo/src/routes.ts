@@ -44,24 +44,6 @@ export function getPublicRoutes(): PublicRouteDefinition[] {
       getSeo: () => contentLoader.getResourcesHubPage().seo,
     },
     {
-      id: 'case-studies',
-      path: '/case-studies',
-      indexable: true,
-      getSeo: () => contentLoader.getCaseStudiesHubPage().seo,
-    },
-    {
-      id: 'testimonials',
-      path: '/testimonials',
-      indexable: true,
-      getSeo: () => contentLoader.getTestimonialsHubPage().seo,
-    },
-    {
-      id: 'client-success',
-      path: '/client-success',
-      indexable: true,
-      getSeo: () => contentLoader.getClientSuccessHubPage().seo,
-    },
-    {
       id: 'careers',
       path: '/careers',
       indexable: true,
@@ -123,24 +105,6 @@ export function getPublicRoutes(): PublicRouteDefinition[] {
     })),
     ...contentLoader.getResourcePages().map((page) => ({
       id: `resource-${page.type}-${page.slug}`,
-      path: page.path,
-      indexable: true as const,
-      getSeo: () => page.seo,
-    })),
-    ...contentLoader.getCaseStudyPages().map((page) => ({
-      id: `case-study-${page.industry}-${page.slug}`,
-      path: page.path,
-      indexable: true as const,
-      getSeo: () => page.seo,
-    })),
-    ...contentLoader.getTestimonialPages().map((page) => ({
-      id: `testimonial-${page.slug}`,
-      path: page.path,
-      indexable: true as const,
-      getSeo: () => page.seo,
-    })),
-    ...contentLoader.getClientSuccessPages().map((page) => ({
-      id: `client-success-${page.slug}`,
       path: page.path,
       indexable: true as const,
       getSeo: () => page.seo,

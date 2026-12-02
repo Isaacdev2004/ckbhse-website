@@ -19,7 +19,7 @@ export const privacyPolicyData = {
         'Registered office: 11 Henley Street, Mataab Business Centre, Birmingham, England, B11 1JB',
         'Company number: 17378677',
         'Email: info@ckbhse.co.uk',
-        'Telephone: 01902 908593',
+        'Telephone: 07454 957496',
       ],
     },
     {
@@ -199,7 +199,7 @@ export const privacyPolicyData = {
         'CKBHSE Limited',
         '11 Henley Street, Mataab Business Centre, Birmingham, England, B11 1JB',
         'Email: info@ckbhse.co.uk',
-        'Telephone: 01902 908593',
+        'Telephone: 07454 957496',
       ],
     },
   ],

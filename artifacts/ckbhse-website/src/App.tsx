@@ -15,12 +15,6 @@ import IndustryPage from '@/pages/industry-page';
 import Resources from '@/pages/resources';
 import ResourcePage from '@/pages/resource-page';
 import Knowledge from '@/pages/knowledge';
-import CaseStudies from '@/pages/case-studies';
-import CaseStudyPage from '@/pages/case-study-page';
-import Testimonials from '@/pages/testimonials';
-import TestimonialPage from '@/pages/testimonial-page';
-import ClientSuccess from '@/pages/client-success';
-import ClientSuccessStoryPage from '@/pages/client-success-story-page';
 import Careers from '@/pages/careers';
 import Faq from '@/pages/faq';
 import Contact from '@/pages/contact';
@@ -47,7 +41,6 @@ function Router() {
         url: '',
         email: site.contact.email,
         telephone: site.contact.phone,
-        addressLocality: site.contact.location,
         addressCountry: 'GB',
       },
       websiteDescription: `${site.brand.tagline} ${site.brand.description}`,
@@ -67,12 +60,6 @@ function Router() {
         <Route path="/resources/:type/:slug" component={ResourcePage} />
         <Route path="/resources" component={Resources} />
         <Route path="/knowledge" component={Knowledge} />
-        <Route path="/case-studies/:industry/:slug" component={CaseStudyPage} />
-        <Route path="/case-studies" component={CaseStudies} />
-        <Route path="/testimonials/:slug" component={TestimonialPage} />
-        <Route path="/testimonials" component={Testimonials} />
-        <Route path="/client-success/:slug" component={ClientSuccessStoryPage} />
-        <Route path="/client-success" component={ClientSuccess} />
         <Route path="/careers" component={Careers} />
         <Route path="/faq" component={Faq} />
         <Route path="/contact" component={Contact} />

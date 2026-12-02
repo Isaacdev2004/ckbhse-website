@@ -31,7 +31,7 @@ export const healthSafetyCommitmentPageData = {
       type: 'prose',
       title: 'Safety Culture',
       paragraphs: [
-        'Safety leadership starts at the top. Our executive team actively participates in safety briefings, incident reviews, and hazard identification across office and field operations.',
+        'Safety leadership starts at the top. We treat health and safety as a core responsibility across our consultancy practice, from client engagement through to delivery and review.',
         'We foster an open reporting culture where consultants are encouraged to raise concerns without fear of reprisal.',
       ],
     },

@@ -126,7 +126,7 @@ export const cookiePolicyData = {
         'CKBHSE Limited',
         '11 Henley Street, Mataab Business Centre, Birmingham, England, B11 1JB',
         'Email: info@ckbhse.co.uk',
-        'Telephone: 01902 908593',
+        'Telephone: 07454 957496',
         'For further information about how CKBHSE handles personal information, please see our Privacy Policy.',
       ],
     },

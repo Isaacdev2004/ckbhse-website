@@ -65,6 +65,6 @@ export const missionPageData = {
     description:
       'Explore case studies and service capabilities across your sector.',
     buttonLabel: 'View Case Studies',
-    buttonHref: '/case-studies',
+    buttonHref: '/contact',
   },
 } satisfies CorporatePageContent;
