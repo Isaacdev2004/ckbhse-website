@@ -63,6 +63,11 @@ function applyMetadata(metadata: PageMetadata): void {
   upsertMeta('property', 'og:site_name', metadata.siteName);
   upsertMeta('property', 'og:locale', metadata.locale);
   upsertMeta('property', 'og:image', metadata.ogImage);
+  upsertMeta('property', 'og:image:secure_url', metadata.ogImage);
+  upsertMeta('property', 'og:image:type', 'image/png');
+  upsertMeta('property', 'og:image:width', '1200');
+  upsertMeta('property', 'og:image:height', '630');
+  upsertMeta('property', 'og:image:alt', metadata.siteName);
 
   upsertMeta('name', 'twitter:card', metadata.twitterCard);
   upsertMeta('name', 'twitter:title', metadata.title);

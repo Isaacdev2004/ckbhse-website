@@ -45,8 +45,8 @@ export function resolveSeoSiteConfig(
     siteName: resolvedEnv.SITE_NAME ?? 'CKBHSE Limited',
     locale: resolvedEnv.SITE_LOCALE ?? 'en-GB',
     language: resolvedEnv.SITE_LANGUAGE ?? 'en',
-    themeColor: resolvedEnv.THEME_COLOR ?? '#0ea5c4',
-    defaultOgImage: resolvedEnv.OG_DEFAULT_IMAGE ?? `${siteUrl}/og-default.png`,
+    themeColor: resolvedEnv.THEME_COLOR ?? '#0B2447',
+    defaultOgImage: resolvedEnv.OG_DEFAULT_IMAGE ?? `${siteUrl}/og-share.png`,
     twitterHandle: resolvedEnv.TWITTER_HANDLE,
   });
 }

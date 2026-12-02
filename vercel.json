@@ -4,6 +4,11 @@
   "buildCommand": "pnpm run build:vercel",
   "outputDirectory": "public",
   "framework": null,
+  "env": {
+    "SITE_URL": "https://www.ckbhse.co.uk",
+    "PUBLIC_SITE_URL": "https://www.ckbhse.co.uk",
+    "OG_DEFAULT_IMAGE": "https://www.ckbhse.co.uk/og-share.png"
+  },
   "redirects": [
     {
       "source": "/admin",

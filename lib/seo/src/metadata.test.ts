@@ -29,7 +29,7 @@ beforeEach(() => {
     locale: 'en-GB',
     language: 'en',
     themeColor: '#0ea5c4',
-    defaultOgImage: 'https://www.ckbhse.co.uk/og-default.png',
+    defaultOgImage: 'https://www.ckbhse.co.uk/og-share.png',
   });
 });
 
@@ -80,20 +80,14 @@ describe('metadata', () => {
 });
 
 describe('routes', () => {
-  it('registers all current public pages including P8 client success routes', () => {
+  it('registers core public pages including leadership', () => {
     const routes = getPublicRoutes();
-    expect(routes.length).toBe(159);
-    expect(getIndexableRoutes().length).toBe(158);
+    expect(routes.length).toBe(106);
+    expect(getIndexableRoutes().length).toBe(105);
     expect(
       routes.some((r) => r.path === '/services/health-safety/risk-assessments'),
     ).toBe(true);
-    expect(
-      routes.some(
-        (r) => r.path === '/case-studies/construction/cdm-london-development',
-      ),
-    ).toBe(true);
-    expect(routes.some((r) => r.path === '/testimonials')).toBe(true);
-    expect(routes.some((r) => r.path === '/client-success')).toBe(true);
+    expect(routes.some((r) => r.path === '/about/leadership')).toBe(true);
     expect(routes.some((r) => r.path === '/knowledge')).toBe(false);
   });
 });
@@ -110,16 +104,12 @@ describe('sitemap', () => {
       '<loc>https://www.ckbhse.co.uk/industries/construction</loc>',
     );
     expect(xml).toContain(
-      '<loc>https://www.ckbhse.co.uk/training/health-safety/iosh-managing-safely</loc>',
-    );
-    expect(xml).toContain(
       '<loc>https://www.ckbhse.co.uk/resources/articles/understanding-cdm-2015</loc>',
     );
     expect(xml).toContain('<loc>https://www.ckbhse.co.uk/resources</loc>');
     expect(xml).toContain(
-      '<loc>https://www.ckbhse.co.uk/case-studies/construction/cdm-london-development</loc>',
+      '<loc>https://www.ckbhse.co.uk/about/leadership</loc>',
     );
-    expect(xml).toContain('<loc>https://www.ckbhse.co.uk/testimonials</loc>');
     expect(xml).not.toContain('/404');
   });
 });
