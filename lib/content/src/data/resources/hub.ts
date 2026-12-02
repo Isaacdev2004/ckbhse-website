@@ -10,16 +10,16 @@ export const resourcesHubPageData = {
   },
   hero: {
     badge: 'Knowledge Centre',
-    title: 'Resources & Thought Leadership',
+    title: 'HSE Resources & Guidance',
     description:
-      'Expert insights, regulatory updates, and practical guidance on health, safety, and environment management — from the CKBHSE consultancy team.',
+      'Practical guidance, regulatory updates and downloadable resources on health, safety and environmental management from CKBHSE Limited.',
   },
   resourceTypes: (
     Object.entries(RESOURCE_TYPE_LABELS) as [ResourceTypeId, string][]
   ).map(([id, label]) => ({
     id,
     label,
-    description: `${label} from CKBHSE HSE experts.`,
+    description: `${label} from CKBHSE Limited.`,
   })),
   topicFilters: [
     { id: 'CDM', label: 'CDM & Construction' },
@@ -37,13 +37,7 @@ export const resourcesHubPageData = {
     { id: 'retail', label: 'Retail' },
     { id: 'logistics', label: 'Logistics' },
   ],
-  authorFilters: [
-    { id: 'Sarah Mitchell', label: 'Sarah Mitchell' },
-    { id: 'Dr. James Parker', label: 'Dr. James Parker' },
-    { id: 'Emma Richardson', label: 'Emma Richardson' },
-    { id: 'Michael Chen', label: 'Michael Chen' },
-    { id: 'CKBHSE Team', label: 'CKBHSE Team' },
-  ],
+  authorFilters: [],
   readingTimeFilters: [
     { id: 'short', label: 'Under 5 min' },
     { id: 'medium', label: '5–10 min' },
@@ -80,10 +74,10 @@ export const resourcesHubPageData = {
     { type: 'webinars', slug: 'fire-safety-reform-webinar' },
   ],
   overview: {
-    title: 'UK HSE authority content',
+    title: 'Practical HSE guidance',
     paragraphs: [
-      'The CKBHSE Knowledge Centre provides original guidance, practical downloads, and regulatory updates to help UK organisations navigate health, safety, and environmental compliance.',
-      'Every resource connects to our consultancy services, training programmes, and sector expertise — giving you a clear path from understanding to action.',
+      'The CKBHSE Knowledge Centre provides practical guidance, downloads and regulatory updates to help UK organisations navigate health, safety and environmental compliance.',
+      'Resources are published by CKBHSE Limited and connect to our consultancy services and sector experience.',
     ],
   },
   newsletterCta: {

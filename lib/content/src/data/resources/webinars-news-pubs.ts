@@ -17,7 +17,7 @@ export const webinarResources = [
     icon: 'Users',
     summary:
       'Recorded webinar covering recent HSE CDM enforcement activity and practical client compliance steps.',
-    author: 'Sarah Mitchell',
+    author: 'CKBHSE Limited',
     publishDate: 'April 10, 2024',
     readingTime: '45 min',
     body: [
@@ -47,7 +47,7 @@ export const webinarResources = [
     icon: 'ShieldCheck',
     summary:
       'On-demand webinar walking through ISO 45001 implementation from gap analysis to certification.',
-    author: 'Dr. James Parker',
+    author: 'CKBHSE Limited',
     publishDate: 'March 22, 2024',
     readingTime: '60 min',
     body: [
@@ -70,7 +70,7 @@ export const webinarResources = [
     icon: 'Flame',
     summary:
       'Upcoming live webinar on fire safety reform, responsible person duties, and building safety requirements.',
-    author: 'Michael Chen',
+    author: 'CKBHSE Limited',
     publishDate: 'May 15, 2024',
     readingTime: '50 min',
     body: [
@@ -98,7 +98,7 @@ export const webinarResources = [
     icon: 'Lightbulb',
     summary:
       'Recorded webinar on human factors, observation programmes, and sustaining behavioural change.',
-    author: 'Emma Richardson',
+    author: 'CKBHSE Limited',
     publishDate: 'February 20, 2024',
     readingTime: '55 min',
     body: [
@@ -124,7 +124,7 @@ export const newsResources = [
     icon: 'Scale',
     summary:
       'Summary of updated HSE Fee for Intervention rates and implications for businesses subject to material breaches.',
-    author: 'CKBHSE Regulatory Team',
+    author: 'CKBHSE Limited',
     publishDate: 'April 12, 2024',
     readingTime: '4 min read',
     body: [
@@ -152,7 +152,7 @@ export const newsResources = [
     icon: 'Building',
     summary:
       'Overview of Building Safety Act requirements for higher-risk buildings and accountable person duties.',
-    author: 'CKBHSE Regulatory Team',
+    author: 'CKBHSE Limited',
     publishDate: 'March 30, 2024',
     readingTime: '5 min read',
     body: [
@@ -174,7 +174,7 @@ export const newsResources = [
     icon: 'ShieldCheck',
     summary:
       'Summary of the ISO 45001 amendment and recommended actions for certified organisations.',
-    author: 'CKBHSE Regulatory Team',
+    author: 'CKBHSE Limited',
     publishDate: 'March 18, 2024',
     readingTime: '4 min read',
     body: [
@@ -196,7 +196,7 @@ export const newsResources = [
     icon: 'Heart',
     summary:
       'HSE inspection campaign focusing on work-related stress — prepare with risk assessments and management support.',
-    author: 'CKBHSE Regulatory Team',
+    author: 'CKBHSE Limited',
     publishDate: 'February 28, 2024',
     readingTime: '3 min read',
     body: [
@@ -221,7 +221,7 @@ export const publicationResources = [
     icon: 'BookOpen',
     summary:
       'White paper presenting the CKBHSE HSE maturity model for benchmarking organisational performance.',
-    author: 'Dr. James Parker',
+    author: 'CKBHSE Limited',
     publishDate: 'April 1, 2024',
     readingTime: '20 min read',
     body: [
@@ -254,7 +254,7 @@ export const publicationResources = [
     icon: 'Building2',
     summary:
       'Technical brief covering work at height, temporary works, and contractor coordination on construction sites.',
-    author: 'Sarah Mitchell',
+    author: 'CKBHSE Limited',
     publishDate: 'March 5, 2024',
     readingTime: '18 min read',
     body: [
@@ -282,7 +282,7 @@ export const publicationResources = [
     icon: 'Leaf',
     summary:
       'Technical guide to environmental permit applications, compliance monitoring, and enforcement response.',
-    author: 'Emma Richardson',
+    author: 'CKBHSE Limited',
     publishDate: 'February 10, 2024',
     readingTime: '22 min read',
     body: [

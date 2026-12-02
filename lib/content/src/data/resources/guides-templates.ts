@@ -19,7 +19,7 @@ export const guideResources = [
     icon: 'FileCheck',
     summary:
       'Step-by-step guidance for directors and managers on writing and reviewing health and safety policies.',
-    author: 'Dr. James Parker',
+    author: 'CKBHSE Limited',
     publishDate: 'April 2, 2024',
     readingTime: '12 min read',
     body: [
@@ -49,7 +49,7 @@ export const guideResources = [
     icon: 'ClipboardList',
     summary:
       'Comprehensive practitioner guide covering hazard identification, risk rating, and control selection.',
-    author: 'Sarah Mitchell',
+    author: 'CKBHSE Limited',
     publishDate: 'March 28, 2024',
     readingTime: '15 min read',
     body: [
@@ -81,7 +81,7 @@ export const guideResources = [
     icon: 'Leaf',
     summary:
       'Structured approach to assessing environmental management system readiness against ISO 14001:2015.',
-    author: 'Emma Richardson',
+    author: 'CKBHSE Limited',
     publishDate: 'March 20, 2024',
     readingTime: '14 min read',
     body: [
@@ -110,7 +110,7 @@ export const guideResources = [
     icon: 'Handshake',
     summary:
       'Best practice guide for principal contractors and clients managing contractor H&S performance.',
-    author: 'Michael Chen',
+    author: 'CKBHSE Limited',
     publishDate: 'March 12, 2024',
     readingTime: '11 min read',
     body: [
@@ -144,7 +144,7 @@ export const guideResources = [
     icon: 'Compass',
     summary:
       'Executive guide to demonstrating visible safety leadership and board-level governance.',
-    author: 'Dr. James Parker',
+    author: 'CKBHSE Limited',
     publishDate: 'February 25, 2024',
     readingTime: '10 min read',
     body: [
@@ -176,7 +176,7 @@ export const templateResources = [
     icon: 'FileCheck',
     summary:
       'CKBHSE general risk assessment template aligned to HSE five-step methodology.',
-    author: 'CKBHSE Team',
+    author: 'CKBHSE Limited',
     publishDate: 'April 5, 2024',
     readingTime: '2 min read',
     body: [
@@ -213,7 +213,7 @@ export const templateResources = [
     icon: 'Building2',
     summary:
       'Professional method statement template suitable for client and principal contractor approval.',
-    author: 'CKBHSE Team',
+    author: 'CKBHSE Limited',
     publishDate: 'April 1, 2024',
     readingTime: '2 min read',
     body: [
@@ -241,7 +241,7 @@ export const templateResources = [
     icon: 'Flame',
     summary:
       'Fire evacuation plan template supporting compliance with the Fire Safety Order.',
-    author: 'CKBHSE Team',
+    author: 'CKBHSE Limited',
     publishDate: 'March 18, 2024',
     readingTime: '2 min read',
     body: [
@@ -268,7 +268,7 @@ export const templateResources = [
     icon: 'Users',
     summary:
       'ZIP pack containing twelve toolbox talk templates covering common site hazards.',
-    author: 'CKBHSE Team',
+    author: 'CKBHSE Limited',
     publishDate: 'March 8, 2024',
     readingTime: '3 min read',
     body: [
@@ -299,7 +299,7 @@ export const checklistResources = [
     icon: 'ClipboardList',
     summary:
       'Excel checklist covering housekeeping, PPE, equipment, and emergency arrangements.',
-    author: 'CKBHSE Team',
+    author: 'CKBHSE Limited',
     publishDate: 'April 8, 2024',
     readingTime: '2 min read',
     body: [
@@ -327,7 +327,7 @@ export const checklistResources = [
     icon: 'Building2',
     summary:
       'Client-focused checklist covering CDM appointments, documentation, and project notification.',
-    author: 'CKBHSE Team',
+    author: 'CKBHSE Limited',
     publishDate: 'March 25, 2024',
     readingTime: '2 min read',
     body: [
@@ -356,7 +356,7 @@ export const checklistResources = [
     icon: 'BadgeCheck',
     summary:
       'Prepare for certification audits with this comprehensive readiness checklist.',
-    author: 'CKBHSE Team',
+    author: 'CKBHSE Limited',
     publishDate: 'March 15, 2024',
     readingTime: '3 min read',
     body: [

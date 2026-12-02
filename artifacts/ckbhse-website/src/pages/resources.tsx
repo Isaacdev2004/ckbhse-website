@@ -235,27 +235,29 @@ export default function Resources() {
               </button>
             ))}
           </div>
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => setActiveAuthor('all')}
-              className={`px-3 py-1.5 rounded-md text-xs font-medium ${activeAuthor === 'all' ? 'bg-secondary text-secondary-foreground' : 'bg-muted/50 text-muted-foreground'}`}
-              aria-pressed={activeAuthor === 'all'}
-            >
-              All Authors
-            </button>
-            {content.authorFilters.map((f) => (
+          {content.authorFilters.length > 0 ? (
+            <div className="flex flex-wrap gap-2">
               <button
-                key={f.id}
                 type="button"
-                onClick={() => setActiveAuthor(f.id)}
-                className={`px-3 py-1.5 rounded-md text-xs font-medium ${activeAuthor === f.id ? 'bg-secondary text-secondary-foreground' : 'bg-muted/50 text-muted-foreground'}`}
-                aria-pressed={activeAuthor === f.id}
+                onClick={() => setActiveAuthor('all')}
+                className={`px-3 py-1.5 rounded-md text-xs font-medium ${activeAuthor === 'all' ? 'bg-secondary text-secondary-foreground' : 'bg-muted/50 text-muted-foreground'}`}
+                aria-pressed={activeAuthor === 'all'}
               >
-                {f.label}
+                All Authors
               </button>
-            ))}
-          </div>
+              {content.authorFilters.map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setActiveAuthor(f.id)}
+                  className={`px-3 py-1.5 rounded-md text-xs font-medium ${activeAuthor === f.id ? 'bg-secondary text-secondary-foreground' : 'bg-muted/50 text-muted-foreground'}`}
+                  aria-pressed={activeAuthor === f.id}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+          ) : null}
           <div className="flex flex-wrap gap-2">
             {content.industryFilters.map((f) => (
               <button

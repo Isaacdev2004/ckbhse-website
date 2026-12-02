@@ -38,7 +38,7 @@ export const articleResources = [
     icon: 'Building2',
     summary:
       'The Construction (Design and Management) Regulations 2015 place critical duties on clients, designers, and contractors. Learn what compliance really means.',
-    author: 'Sarah Mitchell',
+    author: 'CKBHSE Limited',
     publishDate: 'March 15, 2024',
     readingTime: '8 min read',
     body: cdmBody,
@@ -65,7 +65,7 @@ export const articleResources = [
     icon: 'ShieldCheck',
     summary:
       'Practical guidance on transitioning to or implementing ISO 45001, the international standard for occupational health and safety management systems.',
-    author: 'Dr. James Parker',
+    author: 'CKBHSE Limited',
     publishDate: 'March 10, 2024',
     readingTime: '10 min read',
     body: [
@@ -101,7 +101,7 @@ export const articleResources = [
     icon: 'Heart',
     summary:
       'Mental health is a critical component of workplace safety. Explore employer obligations under HSE guidance and practical support strategies.',
-    author: 'Emma Richardson',
+    author: 'CKBHSE Limited',
     publishDate: 'March 5, 2024',
     readingTime: '6 min read',
     body: [
@@ -137,7 +137,7 @@ export const articleResources = [
     icon: 'Flame',
     summary:
       'A comprehensive guide to conducting fire risk assessments under the Regulatory Reform (Fire Safety) Order 2005.',
-    author: 'Michael Chen',
+    author: 'CKBHSE Limited',
     publishDate: 'February 28, 2024',
     readingTime: '7 min read',
     body: [
@@ -169,7 +169,7 @@ export const articleResources = [
     icon: 'FlaskConical',
     summary:
       'Step-by-step guidance on conducting Control of Substances Hazardous to Health assessments and implementing effective control measures.',
-    author: 'Sarah Mitchell',
+    author: 'CKBHSE Limited',
     publishDate: 'February 22, 2024',
     readingTime: '9 min read',
     body: [
@@ -199,7 +199,7 @@ export const articleResources = [
     icon: 'AlertCircle',
     summary:
       'Learn proven investigation methodologies to identify underlying causes and prevent future workplace incidents.',
-    author: 'Dr. James Parker',
+    author: 'CKBHSE Limited',
     publishDate: 'February 15, 2024',
     readingTime: '11 min read',
     body: [
@@ -232,7 +232,7 @@ export const articleResources = [
     icon: 'Leaf',
     summary:
       'Navigate the complex landscape of environmental regulations affecting UK manufacturing operations, from emissions to waste management.',
-    author: 'Emma Richardson',
+    author: 'CKBHSE Limited',
     publishDate: 'February 8, 2024',
     readingTime: '8 min read',
     body: [
@@ -262,7 +262,7 @@ export const articleResources = [
     icon: 'Eye',
     summary:
       'Understanding legal requirements and best practices for implementing health surveillance programs in high-risk industries.',
-    author: 'Michael Chen',
+    author: 'CKBHSE Limited',
     publishDate: 'February 1, 2024',
     readingTime: '7 min read',
     body: [
@@ -294,7 +294,7 @@ export const articleResources = [
     icon: 'Factory',
     summary:
       'An overview of PUWER duties for employers regarding work equipment selection, maintenance, inspection, and training.',
-    author: 'Sarah Mitchell',
+    author: 'CKBHSE Limited',
     publishDate: 'January 20, 2024',
     readingTime: '6 min read',
     body: [
@@ -323,7 +323,7 @@ export const articleResources = [
     icon: 'Briefcase',
     summary:
       'How to conduct DSE assessments and reduce musculoskeletal risks for office-based and hybrid workers.',
-    author: 'Emma Richardson',
+    author: 'CKBHSE Limited',
     publishDate: 'January 12, 2024',
     readingTime: '5 min read',
     body: [
