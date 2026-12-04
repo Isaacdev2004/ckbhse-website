@@ -25,6 +25,7 @@ import {
 import { FeatureFlagService } from '@workspace/platform/flags';
 import {
   InMemoryEmailProvider,
+  ResendEmailProvider,
   SmtpEmailProvider,
   type EmailProvider,
 } from '@workspace/platform/email';
@@ -80,6 +81,15 @@ class LoggingAuditSink implements AuditSink {
 }
 
 function createEmailProvider(): EmailProvider {
+  const from = { email: emailConfig.fromEmail, name: emailConfig.fromName };
+
+  if (emailConfig.resendConfigured) {
+    return new ResendEmailProvider({
+      apiKey: emailConfig.resendApiKey!,
+      from,
+    });
+  }
+
   if (emailConfig.smtpConfigured) {
     return new SmtpEmailProvider({
       host: emailConfig.smtpHost!,
@@ -91,9 +101,10 @@ function createEmailProvider(): EmailProvider {
       ...(emailConfig.smtpPass !== undefined
         ? { pass: emailConfig.smtpPass }
         : {}),
-      from: { email: emailConfig.fromEmail, name: emailConfig.fromName },
+      from,
     });
   }
+
   return new InMemoryEmailProvider();
 }
 
@@ -172,6 +183,8 @@ function createPlatformLayer(
     buildTime: buildConfig.time,
     supportEmail: emailConfig.supportEmail,
     staffPortalUrl: '/staff/leads',
+    enableFormSubmitFallback:
+      isProduction && !emailConfig.transactionalConfigured,
     sessionCookieOptions: createSessionCookieOptions(),
   });
 

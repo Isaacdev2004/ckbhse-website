@@ -40,8 +40,22 @@ services:
       - key: SITE_URL
         sync: false
       - key: CRM_SUPPORT_EMAIL
-        value: enquiries@ckbhse.co.uk
+        value: info@ckbhse.co.uk
       - key: EMAIL_FROM
         value: noreply@ckbhse.co.uk
       - key: EMAIL_FROM_NAME
         value: CKBHSE
+      # Preferred: Resend HTTPS API (works when SMTP ports are blocked).
+      - key: RESEND_API_KEY
+        sync: false
+      # Optional SMTP alternative on paid Render instances.
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: '587'
+      - key: SMTP_SECURE
+        value: 'false'
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false

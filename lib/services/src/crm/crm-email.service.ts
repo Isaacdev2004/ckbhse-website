@@ -28,7 +28,7 @@ export class CrmEmailService {
   async sendToAddress(
     to: string,
     rendered: RenderedEmail,
-    options: { idempotencyKey?: string } = {},
+    options: { idempotencyKey?: string; replyTo?: string } = {},
   ): Promise<void> {
     const message = {
       to: [{ email: to }],
@@ -39,6 +39,9 @@ export class CrmEmailService {
       ...(options.idempotencyKey !== undefined
         ? { idempotencyKey: options.idempotencyKey }
         : {}),
+      ...(options.replyTo !== undefined
+        ? { replyTo: { email: options.replyTo } }
+        : {}),
     };
     assertValidEmailMessage(message);
     await this.email.send(message);
@@ -46,9 +49,17 @@ export class CrmEmailService {
 
   async sendToSupport(
     rendered: RenderedEmail,
-    options: { idempotencyKey?: string } = {},
+    options: { idempotencyKey?: string; replyTo?: string } = {},
   ): Promise<void> {
     await this.sendToAddress(this.supportEmail, rendered, options);
+  }
+
+  getSupportEmail(): string {
+    return this.supportEmail;
+  }
+
+  getProviderName(): string {
+    return this.email.name;
   }
 }
 

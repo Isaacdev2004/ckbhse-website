@@ -14,7 +14,7 @@ describe('email templates', () => {
       },
     });
 
-    expect(rendered.subject).toContain('received your enquiry');
+    expect(rendered.subject).toContain('Thank you for contacting CKBHSE');
     expect(rendered.text).toContain('Alex');
     expect(rendered.text).toContain('ISO 45001 audit');
     expect(rendered.html).toContain('CKBHSE');
@@ -27,6 +27,8 @@ describe('email templates', () => {
       data: {
         contactName: 'Alex Morgan',
         email: 'alex@example.com',
+        phone: '07454 957496',
+        company: 'Example Ltd',
         serviceInterest: 'Fire risk assessment',
         message: 'We need support across three sites.',
         portalUrl,
@@ -35,6 +37,8 @@ describe('email templates', () => {
 
     expect(rendered.subject).toContain('Alex Morgan');
     expect(rendered.text).toContain('alex@example.com');
+    expect(rendered.text).toContain('07454 957496');
+    expect(rendered.text).toContain('Example Ltd');
     expect(rendered.html).toContain('Open in CRM');
   });
 

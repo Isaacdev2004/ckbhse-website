@@ -106,14 +106,17 @@ export default function Contact() {
         serviceInterest: selectedService,
         message: form.message,
       });
+      setSubmitted(true);
+      setForm(initialFormState);
+      setTimeout(() => setSubmitted(false), 12000);
     } catch {
+      setErrorMessage(
+        `We could not send your request automatically. Please email ${siteConfig.contact.email} or call ${siteConfig.contact.phone}, or use the button below to open your email app.`,
+      );
       openMailtoEnquiry(selectedService);
+    } finally {
+      setSubmitting(false);
     }
-
-    setSubmitted(true);
-    setForm(initialFormState);
-    setTimeout(() => setSubmitted(false), 8000);
-    setSubmitting(false);
   };
 
   const [disclaimerBefore, disclaimerAfter] =

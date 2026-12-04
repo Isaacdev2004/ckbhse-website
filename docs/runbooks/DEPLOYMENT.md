@@ -61,11 +61,16 @@ pnpm --filter @workspace/db run migrate
 | `PLATFORM_ORGANIZATION_ID` | platform org UUID |
 | `SITE_URL` | `https://your-domain.co.uk` (no trailing slash) |
 
-4. Optional: `SMTP_*`, `STORAGE_*`, `SENTRY_DSN`, `TURNSTILE_*` (see `.env.example`).
-5. Deploy and note the public URL, e.g. `https://ckbhse-api.onrender.com`.
-6. Smoke test:
+4. Email (contact form): set **`RESEND_API_KEY`** (preferred — HTTPS, works on Render)
+   or `SMTP_*` on a paid instance. Also set `CRM_SUPPORT_EMAIL=info@ckbhse.co.uk`.
+   If neither Resend nor SMTP is set, production falls back to FormSubmit HTTPS
+   delivery to `CRM_SUPPORT_EMAIL` (activate the inbox on first enquiry email).
+5. Optional: `STORAGE_*`, `SENTRY_DSN`, `TURNSTILE_*` (see `.env.example`).
+6. Deploy and note the public URL, e.g. `https://ckbhse-api.onrender.com`.
+7. Smoke test:
    - `GET https://<render-host>/api/healthz` → `{ "status": "ok" }`
    - `GET https://<render-host>/api/readyz` → `{ "status": "ready" }` (503 if DB down)
+   - Submit the contact form → owner receives enquiry email; visitor receives thank-you
 
 ---
 
@@ -137,4 +142,5 @@ NODE_ENV=production node artifacts/api-server/dist/index.mjs
 | Login fails, cookies missing | `SITE_URL` mismatch or missing `TRUST_PROXY=true` |
 | CORS errors | Should not occur with same-origin rewrite; check `vercel.json` rewrite |
 | 403 on admin dashboard | User lacks `super_admin` or tenant permissions |
-| Contact form 500 | SMTP not configured on Render |
+| Contact form submits but no emails | Set `RESEND_API_KEY` (or SMTP) on Render; check `info@` for FormSubmit activation if using fallback |
+| Contact form 503 | Database / platform org not configured |

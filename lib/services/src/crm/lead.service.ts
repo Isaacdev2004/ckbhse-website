@@ -13,7 +13,10 @@ import {
 } from '@workspace/platform/authorization';
 import { AppError } from '@workspace/platform/errors';
 import type { Page, PageRequest } from '@workspace/platform/search';
-import type { EmailProvider } from '@workspace/platform/email';
+import {
+  notifyEnquiryViaFormSubmit,
+  type EmailProvider,
+} from '@workspace/platform/email';
 import {
   EmailTemplateKey,
   renderTemplate,
@@ -27,6 +30,8 @@ export interface LeadServiceDeps {
   readonly email: EmailProvider;
   readonly supportEmail?: string;
   readonly staffPortalUrl?: string;
+  /** When true, use FormSubmit HTTPS if no transactional email provider is configured. */
+  readonly enableFormSubmitFallback?: boolean;
 }
 
 export class LeadService {
@@ -34,14 +39,16 @@ export class LeadService {
   private readonly platformOrganizationId: string;
   private readonly crmEmail: CrmEmailService;
   private readonly staffPortalUrl: string;
+  private readonly enableFormSubmitFallback: boolean;
 
   constructor(deps: LeadServiceDeps) {
     this.dataLayer = deps.dataLayer;
     this.platformOrganizationId = deps.platformOrganizationId;
     this.staffPortalUrl = deps.staffPortalUrl ?? '/staff/leads';
+    this.enableFormSubmitFallback = deps.enableFormSubmitFallback ?? false;
     this.crmEmail = new CrmEmailService({
       email: deps.email,
-      supportEmail: deps.supportEmail ?? 'enquiries@ckbhse.co.uk',
+      supportEmail: deps.supportEmail ?? 'info@ckbhse.co.uk',
     });
   }
 
@@ -222,29 +229,17 @@ export class LeadService {
       reason: 'Created from public enquiry',
     });
 
-    const publicEmail = renderTemplate({
-      key: EmailTemplateKey.PublicEnquiryReceived,
-      data: {
-        recipientName: entity.firstName,
-        serviceInterest: entity.serviceInterest,
-      },
-    });
-    await this.crmEmail.sendToAddress(entity.email, publicEmail, {
-      idempotencyKey: `enquiry-received-${entity.id}`,
-    });
-
-    const internalEmail = renderTemplate({
-      key: EmailTemplateKey.InternalNewEnquiry,
-      data: {
-        contactName: `${entity.firstName} ${entity.lastName}`,
-        email: entity.email,
-        serviceInterest: entity.serviceInterest,
-        message: entity.message ?? contact.message,
-        portalUrl: `${this.staffPortalUrl}/${entity.id}`,
-      },
-    });
-    await this.crmEmail.sendToSupport(internalEmail, {
-      idempotencyKey: `internal-enquiry-${entity.id}`,
+    const contactName = `${entity.firstName} ${entity.lastName}`;
+    const enquiryMessage = entity.message ?? contact.message;
+    const deliveryChannel = await this.deliverEnquiryEmails({
+      leadId: entity.id,
+      contactName,
+      email: entity.email,
+      phone: entity.phone,
+      company: entity.company,
+      serviceInterest: entity.serviceInterest,
+      message: enquiryMessage,
+      recipientName: entity.firstName,
     });
 
     await this.dataLayer.leadActivityRepository.insertForOrganization({
@@ -254,7 +249,10 @@ export class LeadService {
       title: 'Enquiry confirmation email sent',
       description: null,
       actorUserId: null,
-      metadata: { template: EmailTemplateKey.PublicEnquiryReceived },
+      metadata: {
+        template: EmailTemplateKey.PublicEnquiryReceived,
+        channel: deliveryChannel,
+      },
     });
 
     await this.dataLayer.contactRequestRepository.transitionStatusSystem(
@@ -262,5 +260,72 @@ export class LeadService {
       input.contactRequestId,
       'converted',
     );
+  }
+
+  /**
+   * Sends owner + visitor emails through Resend/SMTP when configured.
+   * Falls back to FormSubmit HTTPS delivery when no transactional provider is
+   * wired, so production still notifies the business and the visitor.
+   */
+  private async deliverEnquiryEmails(input: {
+    readonly leadId: string;
+    readonly contactName: string;
+    readonly email: string;
+    readonly phone: string | null;
+    readonly company: string | null;
+    readonly serviceInterest: string;
+    readonly message: string;
+    readonly recipientName: string;
+  }): Promise<string> {
+    const providerName = this.crmEmail.getProviderName();
+
+    if (providerName === 'in-memory') {
+      if (!this.enableFormSubmitFallback) {
+        return 'in-memory';
+      }
+
+      await notifyEnquiryViaFormSubmit({
+        supportEmail: this.crmEmail.getSupportEmail(),
+        contactName: input.contactName,
+        email: input.email,
+        phone: input.phone,
+        company: input.company,
+        serviceInterest: input.serviceInterest,
+        message: input.message,
+        autoresponse:
+          'Thank you for submitting your consultation request to CKBHSE Limited. We have received your details and will get back to you shortly. If your matter is urgent, call 07454 957496 or email info@ckbhse.co.uk.',
+      });
+      return 'formsubmit';
+    }
+
+    const publicEmail = renderTemplate({
+      key: EmailTemplateKey.PublicEnquiryReceived,
+      data: {
+        recipientName: input.recipientName,
+        serviceInterest: input.serviceInterest,
+      },
+    });
+    await this.crmEmail.sendToAddress(input.email, publicEmail, {
+      idempotencyKey: `enquiry-received-${input.leadId}`,
+    });
+
+    const internalEmail = renderTemplate({
+      key: EmailTemplateKey.InternalNewEnquiry,
+      data: {
+        contactName: input.contactName,
+        email: input.email,
+        phone: input.phone,
+        company: input.company,
+        serviceInterest: input.serviceInterest,
+        message: input.message,
+        portalUrl: `${this.staffPortalUrl}/${input.leadId}`,
+      },
+    });
+    await this.crmEmail.sendToSupport(internalEmail, {
+      idempotencyKey: `internal-enquiry-${input.leadId}`,
+      replyTo: input.email,
+    });
+
+    return providerName;
   }
 }

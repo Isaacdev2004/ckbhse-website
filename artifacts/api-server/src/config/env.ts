@@ -109,6 +109,8 @@ const envSchema = z
     CRM_SUPPORT_EMAIL: z.string().email().optional(),
     EMAIL_FROM: z.string().email().optional(),
     EMAIL_FROM_NAME: z.string().default('CKBHSE'),
+    /** Prefer Resend HTTPS delivery on hosts that block outbound SMTP. */
+    RESEND_API_KEY: z.string().min(1).optional(),
     SMTP_HOST: z.string().optional(),
     SMTP_PORT: z.coerce.number().int().positive().default(587),
     SMTP_SECURE: booleanFromString('false'),

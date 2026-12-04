@@ -102,9 +102,9 @@ export const contactPageData = {
     ],
     submitLabel: 'Request My Free Consultation',
     submittingLabel: 'Sending…',
-    successTitle: 'Thank You!',
+    successTitle: 'Thank you — request received',
     successMessage:
-      'Thank you. If your email app opened, please send the message to complete your request. Otherwise email info@ckbhse.co.uk or call 07454 957496. We aim to respond within one working day.',
+      'Thank you for submitting your consultation request. We have received your details and will get back to you shortly. A confirmation email will also be sent to the address you provided.',
     disclaimer:
       'By submitting this form, you acknowledge that you have read our Privacy Notice. CKBHSE Limited will use the information you provide to respond to your enquiry and arrange your initial consultation. We will handle your personal information in accordance with applicable UK data protection law.',
   },

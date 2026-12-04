@@ -111,15 +111,19 @@ export const buildConfig = {
 } as const;
 
 export const emailConfig = {
-  supportEmail: env.CRM_SUPPORT_EMAIL ?? 'enquiries@ckbhse.co.uk',
+  supportEmail: env.CRM_SUPPORT_EMAIL ?? 'info@ckbhse.co.uk',
   fromEmail: env.EMAIL_FROM ?? 'noreply@ckbhse.co.uk',
   fromName: env.EMAIL_FROM_NAME,
+  resendApiKey: env.RESEND_API_KEY,
   smtpHost: env.SMTP_HOST,
   smtpPort: env.SMTP_PORT,
   smtpSecure: env.SMTP_SECURE,
   smtpUser: env.SMTP_USER,
   smtpPass: env.SMTP_PASS,
+  resendConfigured: env.RESEND_API_KEY !== undefined,
   smtpConfigured: env.SMTP_HOST !== undefined,
+  transactionalConfigured:
+    env.RESEND_API_KEY !== undefined || env.SMTP_HOST !== undefined,
 } as const;
 
 /**
@@ -142,6 +146,13 @@ export function configSummary(): Record<string, unknown> {
     cookieSecretConfigured: cookieConfig.secret !== undefined,
     databaseConfigured: databaseConfig.configured,
     platformOrganizationConfigured: platformConfig.configured,
+    emailProvider: emailConfig.resendConfigured
+      ? 'resend'
+      : emailConfig.smtpConfigured
+        ? 'smtp'
+        : isProduction
+          ? 'formsubmit-fallback'
+          : 'in-memory',
     appVersion,
   };
 }

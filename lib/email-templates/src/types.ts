@@ -33,6 +33,8 @@ export interface PublicEnquiryReceivedData extends BaseTemplateData {
 export interface InternalNewEnquiryData extends BaseTemplateData {
   readonly contactName: string;
   readonly email: string;
+  readonly phone?: string | null;
+  readonly company?: string | null;
   readonly serviceInterest: string;
   readonly message: string;
   readonly portalUrl: string;

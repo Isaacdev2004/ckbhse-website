@@ -141,3 +141,10 @@ export class InMemoryEmailProvider implements EmailProvider {
 
 export { SmtpEmailProvider } from './smtp-provider.js';
 export type { SmtpEmailProviderConfig } from './smtp-provider.js';
+export { ResendEmailProvider } from './resend-provider.js';
+export type { ResendEmailProviderConfig } from './resend-provider.js';
+export {
+  notifyEnquiryViaFormSubmit,
+  type FormSubmitEnquiryNotifyInput,
+  type FormSubmitEnquiryNotifyResult,
+} from './form-submit-notify.js';

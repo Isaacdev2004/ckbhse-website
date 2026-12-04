@@ -74,6 +74,7 @@ export interface ServiceLayerDeps extends DataLayerDeps {
   readonly email: EmailProvider;
   readonly supportEmail?: string;
   readonly staffPortalUrl?: string;
+  readonly enableFormSubmitFallback?: boolean;
   readonly sessionCookieOptions: SessionCookieOptions;
 }
 
@@ -170,6 +171,9 @@ export function createServices(deps: ServiceLayerDeps): Services {
         : {}),
       ...(deps.staffPortalUrl !== undefined
         ? { staffPortalUrl: deps.staffPortalUrl }
+        : {}),
+      ...(deps.enableFormSubmitFallback !== undefined
+        ? { enableFormSubmitFallback: deps.enableFormSubmitFallback }
         : {}),
     }),
     timeline: new TimelineService(deps.dataLayer),
