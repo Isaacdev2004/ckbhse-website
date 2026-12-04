@@ -9,7 +9,7 @@ interface PageContainerProps {
 }
 
 const variantClasses = {
-  default: 'max-w-7xl',
+  default: 'max-w-[80rem]',
   narrow: 'max-w-4xl',
 };
 

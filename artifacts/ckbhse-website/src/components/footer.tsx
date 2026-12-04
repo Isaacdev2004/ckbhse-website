@@ -11,12 +11,12 @@ export function Footer() {
     footer.sections[0];
 
   return (
-    <footer className="bg-secondary text-secondary-foreground pt-16 pb-8">
+    <footer className="bg-gradient-to-br from-secondary via-[#0f284a] to-secondary text-secondary-foreground pt-16 pb-8">
       <SkipNavLink />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-secondary-foreground/10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-secondary-foreground/15">
           <div>
-            <div className="mb-5 inline-flex rounded-xl bg-white p-3 shadow-sm">
+            <div className="mb-5 inline-flex rounded-xl bg-white/95 p-3 shadow-lg shadow-black/20">
               <BrandLogo
                 href="/"
                 size="lg"

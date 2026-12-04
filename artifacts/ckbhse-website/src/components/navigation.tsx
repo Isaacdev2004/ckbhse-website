@@ -98,7 +98,7 @@ function DesktopNavGroup({ group, currentPath, onNavigate }: NavDropdownProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.15 }}
-            className="absolute left-0 top-full z-50 mt-2 min-w-[14rem] rounded-xl border border-border bg-background/98 p-2 shadow-lg backdrop-blur-md"
+            className="premium-surface premium-outline absolute left-0 top-full z-50 mt-3 min-w-[15rem] rounded-2xl p-2.5 shadow-xl"
             role="menu"
           >
             <Link
@@ -262,7 +262,7 @@ export function Navigation() {
       transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] as const }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-background/95 backdrop-blur-md border-b border-border shadow-sm'
+          ? 'bg-background/85 backdrop-blur-xl border-b border-border/70 shadow-lg'
           : 'bg-transparent'
       }`}
       aria-label="Primary"
@@ -293,7 +293,10 @@ export function Navigation() {
               href={site.cta.href}
               data-testid="button-book-consultation-desktop"
             >
-              <Button size="lg" className="font-semibold">
+              <Button
+                size="lg"
+                className="font-semibold shadow-lg shadow-primary/20"
+              >
                 {site.cta.label}
               </Button>
             </Link>

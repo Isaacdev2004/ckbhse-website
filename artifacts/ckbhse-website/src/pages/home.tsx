@@ -21,15 +21,17 @@ export default function Home() {
   return (
     <PageShell withNavOffset={false} seo={content.seo} path="/">
       <div className="min-h-screen">
-        <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-gradient-to-br from-secondary via-secondary/95 to-secondary/90">
+        <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden bg-gradient-to-br from-secondary via-[#0f284a] to-secondary">
           <div className="absolute inset-0 z-0">
             <img
               src={heroConstruction}
               alt="Construction site safety"
-              className="w-full h-full object-cover opacity-20"
+              className="w-full h-full object-cover opacity-25"
               decoding="async"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-secondary via-secondary/80 to-transparent" />
+            <div className="absolute -top-24 -left-16 h-72 w-72 rounded-full bg-cyan-400/25 blur-3xl" />
+            <div className="absolute -bottom-24 right-16 h-80 w-80 rounded-full bg-sky-400/15 blur-3xl" />
           </div>
 
           <PageContainer className="relative z-10 py-32">
@@ -45,7 +47,7 @@ export default function Home() {
                   transition={{ duration: 0.6, delay: 0.2 }}
                   className="inline-block mb-6"
                 >
-                  <span className="px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-semibold">
+                  <span className="premium-surface px-4 py-2 rounded-full border border-primary/30 text-primary text-sm font-semibold shadow-sm">
                     {content.hero.badge}
                   </span>
                 </motion.div>
@@ -73,7 +75,7 @@ export default function Home() {
                   >
                     <Button
                       size="lg"
-                      className="text-base px-8 py-6 font-semibold group bg-primary text-primary-foreground border-primary hover:bg-primary/90"
+                      className="text-base px-8 py-6 font-semibold group bg-primary text-primary-foreground border-primary hover:bg-primary/90 shadow-xl shadow-primary/30"
                     >
                       Book a Free 15-Minute Consultation
                       <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -83,7 +85,7 @@ export default function Home() {
                     <Button
                       size="lg"
                       variant="outline"
-                      className="text-base px-8 py-6 font-semibold bg-transparent text-secondary-foreground border-secondary-foreground/50 hover:bg-secondary-foreground/10 hover:text-secondary-foreground"
+                      className="text-base px-8 py-6 font-semibold bg-secondary-foreground/5 text-secondary-foreground border-secondary-foreground/50 hover:bg-secondary-foreground/15 hover:text-secondary-foreground backdrop-blur-sm"
                     >
                       Explore Our Services
                     </Button>
@@ -116,12 +118,12 @@ export default function Home() {
                 }}
                 className="hidden lg:block"
               >
-                <div className="relative">
-                  <div className="absolute -inset-4 bg-primary/20 rounded-2xl blur-3xl" />
+                <div className="relative premium-outline rounded-2xl">
+                  <div className="absolute -inset-5 bg-primary/25 rounded-2xl blur-3xl" />
                   <img
                     src={heroConsulting}
                     alt="HSE consultant meeting"
-                    className="relative rounded-2xl shadow-2xl w-full"
+                    className="relative rounded-2xl shadow-2xl w-full border border-white/20"
                     loading="lazy"
                     decoding="async"
                   />
@@ -131,7 +133,7 @@ export default function Home() {
           </PageContainer>
         </section>
 
-        <SectionReveal className="py-20 bg-muted/30">
+        <SectionReveal className="py-20 bg-transparent">
           <PageContainer>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {content.stats.map((stat, index) => (
@@ -165,7 +167,7 @@ export default function Home() {
                   <motion.div
                     key={service.title}
                     variants={staggerItem}
-                    className="bg-card border border-card-border rounded-xl p-8 hover:shadow-xl hover:border-primary/50 transition-all group"
+                    className="premium-surface premium-outline rounded-2xl p-8 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group"
                   >
                     <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
                       <Icon className="w-7 h-7 text-primary" />
@@ -192,7 +194,7 @@ export default function Home() {
           </PageContainer>
         </SectionReveal>
 
-        <SectionReveal className="py-24 bg-muted/30">
+        <SectionReveal className="py-24 bg-muted/20">
           <PageContainer>
             <div className="text-center mb-16">
               <h2 className="font-display font-bold text-4xl md:text-5xl text-foreground mb-4">
@@ -210,7 +212,7 @@ export default function Home() {
                   <motion.div
                     key={industry.name}
                     variants={staggerItem}
-                    className="bg-card border border-card-border rounded-xl p-6 text-center hover:shadow-lg hover:border-primary/50 transition-all group"
+                    className="premium-surface premium-outline rounded-2xl p-6 text-center hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group"
                   >
                     <div className="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:bg-primary group-hover:scale-110 transition-all">
                       <Icon className="w-8 h-8 text-primary group-hover:text-primary-foreground transition-colors" />
@@ -248,7 +250,7 @@ export default function Home() {
             <Link href="/contact" data-testid="button-get-started">
               <Button
                 size="lg"
-                className="text-lg px-10 py-6 font-semibold group"
+                className="text-lg px-10 py-6 font-semibold group shadow-xl shadow-primary/25"
               >
                 Contact CKBHSE
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
