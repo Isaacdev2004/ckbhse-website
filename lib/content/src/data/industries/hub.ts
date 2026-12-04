@@ -101,12 +101,6 @@ export const industriesHubPageData = {
   featuredCaseStudies: [],
   relatedResources: [
     {
-      slug: 'knowledge-hub',
-      title: 'Knowledge Centre',
-      href: '/resources',
-      available: true,
-    },
-    {
       slug: 'why-choose-us',
       title: 'Why Choose CKBHSE',
       href: '/about/why-choose-us',
