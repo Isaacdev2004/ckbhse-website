@@ -1,6 +1,14 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, Send, CheckCircle2, AlertCircle } from 'lucide-react';
+import {
+  Mail,
+  Phone,
+  Send,
+  CheckCircle2,
+  AlertCircle,
+  MapPin,
+  ExternalLink,
+} from 'lucide-react';
 import { Link } from 'wouter';
 import { submitContactEnquiry } from '@workspace/api-client-react';
 import { Button } from '@workspace/ui/components/button';
@@ -194,6 +202,32 @@ export default function Contact() {
                         data-testid="link-email-contact"
                       >
                         {siteConfig.contact.email}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="premium-surface premium-outline rounded-2xl p-5 flex items-start gap-4">
+                    <div className="icon-mark flex-shrink-0">
+                      <MapPin className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-foreground mb-2">
+                        {content.office.mapLabel}
+                      </h3>
+                      <address className="not-italic text-sm text-muted-foreground leading-relaxed space-y-0.5">
+                        {content.office.lines.map((line) => (
+                          <p key={line}>{line}</p>
+                        ))}
+                      </address>
+                      <a
+                        href={content.office.directionsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
+                        data-testid="link-directions-contact"
+                      >
+                        Get directions
+                        <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                       </a>
                     </div>
                   </div>
@@ -456,6 +490,49 @@ export default function Contact() {
               </SectionReveal>
             </div>
           </div>
+        </PageContainer>
+      </section>
+
+      <section className="pb-20 md:pb-24 bg-background" aria-labelledby="office-map-heading">
+        <PageContainer>
+          <SectionReveal>
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
+              <div>
+                <p className="section-kicker">Find us</p>
+                <h2
+                  id="office-map-heading"
+                  className="section-title text-3xl md:text-4xl"
+                >
+                  {content.office.mapLabel}
+                </h2>
+                <p className="mt-2 text-muted-foreground max-w-2xl">
+                  {content.office.mapAddress}
+                </p>
+              </div>
+              <a
+                href={content.office.directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 self-start sm:self-auto rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                data-testid="link-directions-map"
+              >
+                Open in Google Maps
+                <ExternalLink className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </div>
+
+            <div className="premium-outline overflow-hidden rounded-2xl bg-muted/40 shadow-sm">
+              <iframe
+                title={`Map showing ${content.office.mapAddress}`}
+                src={content.office.mapEmbedUrl}
+                className="h-[320px] w-full border-0 sm:h-[420px] lg:h-[480px]"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                data-testid="iframe-office-map"
+              />
+            </div>
+          </SectionReveal>
         </PageContainer>
       </section>
     </PageShell>

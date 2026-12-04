@@ -119,6 +119,10 @@ export const contactPageData = {
     mapLabel: 'Registered Address',
     mapAddress:
       '11 Henley Street, Mataab Business Centre, Birmingham, England, B11 1JB',
+    mapEmbedUrl:
+      'https://www.google.com/maps?q=11+Henley+Street,+Mataab+Business+Centre,+Birmingham,+B11+1JB&z=16&output=embed',
+    directionsUrl:
+      'https://www.google.com/maps/dir/?api=1&destination=11+Henley+Street,+Mataab+Business+Centre,+Birmingham,+B11+1JB',
   },
   officeHours: {
     title: 'Office Hours',

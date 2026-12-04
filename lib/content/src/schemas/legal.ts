@@ -41,6 +41,8 @@ export const contactPageSchema = z.object({
     lines: z.array(z.string().min(1)),
     mapLabel: z.string().min(1),
     mapAddress: z.string().min(1),
+    mapEmbedUrl: z.string().url(),
+    directionsUrl: z.string().url(),
   }),
   officeHours: z.object({
     title: z.string().min(1),
