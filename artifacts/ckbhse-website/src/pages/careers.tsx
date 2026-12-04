@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Users, MapPin, Briefcase, ArrowRight } from 'lucide-react';
+import { Briefcase, ArrowRight } from 'lucide-react';
 import { Link } from 'wouter';
 import { Button } from '@workspace/ui/components/button';
 import { Badge } from '@workspace/ui/components/badge';
@@ -12,41 +12,45 @@ import { PageShell } from '@/components/page-shell';
 import { PageContainer } from '@/components/page-container';
 import { contentLoader } from '@/lib/content';
 import { resolveIcon } from '@/lib/icons';
+import { MapPin } from 'lucide-react';
 
 export default function Careers() {
   const content = contentLoader.getCareersPage();
+  const hasOpenPositions = content.positions.length > 0;
 
   return (
-    <PageShell seo={content.seo} path="/careers">
-      <section className="bg-gradient-to-br from-secondary via-secondary/95 to-secondary/90 text-secondary-foreground py-24">
-        <PageContainer>
+    <PageShell seo={content.seo} path="/careers" withNavOffset={false}>
+      <section className="page-hero py-28 md:py-32">
+        <PageContainer className="relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] as const }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] as const }}
             className="max-w-4xl"
           >
+            <p className="section-kicker text-cyan-300/90 mb-5">Careers</p>
             <h1
               id="page-title"
               tabIndex={-1}
-              className="font-display font-bold text-5xl md:text-6xl mb-6 outline-none"
+              className="font-display font-bold text-5xl md:text-6xl lg:text-[4.25rem] tracking-tight mb-6 outline-none"
             >
               {content.hero.title}
             </h1>
-            <p className="text-xl opacity-90 leading-relaxed">
+            <p className="text-lg md:text-xl text-secondary-foreground/85 leading-relaxed max-w-3xl">
               {content.hero.description}
             </p>
           </motion.div>
         </PageContainer>
       </section>
 
-      <SectionReveal className="py-20 bg-muted/30">
+      <SectionReveal className="py-20 bg-muted/20">
         <PageContainer>
-          <div className="text-center mb-12">
-            <h2 className="font-display font-bold text-4xl text-foreground mb-4">
+          <div className="text-center mb-12 max-w-3xl mx-auto">
+            <p className="section-kicker">Culture</p>
+            <h2 className="section-title text-3xl md:text-4xl mb-4">
               {content.benefitsHeading.title}
             </h2>
-            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+            <p className="text-lg text-muted-foreground">
               {content.benefitsHeading.description}
             </p>
           </div>
@@ -57,19 +61,19 @@ export default function Careers() {
               return (
                 <motion.div
                   key={benefit.title}
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="bg-card border border-card-border rounded-xl p-6 text-center hover:shadow-lg transition-shadow"
+                  transition={{ duration: 0.45, delay: index * 0.08 }}
+                  className="premium-surface premium-outline rounded-2xl p-6 text-center"
                 >
-                  <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-4">
-                    <Icon className="w-7 h-7 text-primary" />
+                  <div className="icon-mark mx-auto mb-4">
+                    <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="font-display font-semibold text-lg text-foreground mb-2">
+                  <h3 className="font-display font-semibold text-lg tracking-tight text-foreground mb-2">
                     {benefit.title}
                   </h3>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-muted-foreground leading-relaxed">
                     {benefit.description}
                   </p>
                 </motion.div>
@@ -81,98 +85,114 @@ export default function Careers() {
 
       <section className="py-20 bg-background">
         <PageContainer>
-          <div className="text-center mb-12">
-            <h2 className="font-display font-bold text-4xl text-foreground mb-4">
+          <div className="text-center mb-12 max-w-3xl mx-auto">
+            <p className="section-kicker">Vacancies</p>
+            <h2 className="section-title text-3xl md:text-4xl mb-4">
               {content.positionsHeading.title}
             </h2>
-            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+            <p className="text-lg text-muted-foreground">
               {content.positionsHeading.description}
             </p>
           </div>
 
-          <StaggerContainer className="space-y-6">
-            {content.positions.map((position) => (
-              <motion.div
-                key={position.slug}
-                variants={staggerItem}
-                className="bg-card border border-card-border rounded-xl p-8 hover:shadow-xl hover:border-primary/50 transition-all"
-              >
-                <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
-                  <div className="flex-1">
-                    <div className="flex flex-wrap items-center gap-3 mb-3">
-                      <h3 className="font-display font-bold text-2xl text-foreground">
-                        {position.title}
-                      </h3>
-                      <Badge>{position.type}</Badge>
+          {hasOpenPositions ? (
+            <StaggerContainer className="space-y-6">
+              {content.positions.map((position) => (
+                <motion.div
+                  key={position.slug}
+                  variants={staggerItem}
+                  className="premium-surface premium-outline rounded-2xl p-8"
+                >
+                  <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+                    <div className="flex-1">
+                      <div className="flex flex-wrap items-center gap-3 mb-3">
+                        <h3 className="font-display font-bold text-2xl tracking-tight text-foreground">
+                          {position.title}
+                        </h3>
+                        <Badge>{position.type}</Badge>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground mb-4">
+                        <span className="flex items-center gap-1">
+                          <MapPin className="w-4 h-4" />
+                          {position.location}
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <Briefcase className="w-4 h-4" />
+                          {position.salary}
+                        </span>
+                      </div>
+
+                      <p className="text-muted-foreground leading-relaxed mb-4">
+                        {position.description}
+                      </p>
+
+                      <div>
+                        <h4 className="font-semibold text-sm text-foreground mb-2">
+                          Key Requirements:
+                        </h4>
+                        <ul className="space-y-1">
+                          {position.requirements.map((req) => (
+                            <li
+                              key={req}
+                              className="flex items-start gap-2 text-sm text-muted-foreground"
+                            >
+                              <div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0" />
+                              {req}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground mb-4">
-                      <span className="flex items-center gap-1">
-                        <MapPin className="w-4 h-4" />
-                        {position.location}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <Briefcase className="w-4 h-4" />
-                        {position.salary}
-                      </span>
-                    </div>
-
-                    <p className="text-muted-foreground leading-relaxed mb-4">
-                      {position.description}
-                    </p>
-
-                    <div>
-                      <h4 className="font-semibold text-sm text-foreground mb-2">
-                        Key Requirements:
-                      </h4>
-                      <ul className="space-y-1">
-                        {position.requirements.map((req, index) => (
-                          <li
-                            key={index}
-                            className="flex items-start gap-2 text-sm text-muted-foreground"
-                          >
-                            <div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0" />
-                            {req}
-                          </li>
-                        ))}
-                      </ul>
+                    <div className="lg:w-48">
+                      <Link
+                        href="/contact"
+                        data-testid={`button-apply-${position.slug}`}
+                      >
+                        <Button className="w-full group rounded-xl">
+                          Apply Now
+                          <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        </Button>
+                      </Link>
                     </div>
                   </div>
-
-                  <div className="lg:w-48">
-                    <Link
-                      href="/contact"
-                      data-testid={`button-apply-${position.slug}`}
-                    >
-                      <Button className="w-full group">
-                        Apply Now
-                        <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                      </Button>
-                    </Link>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </StaggerContainer>
+                </motion.div>
+              ))}
+            </StaggerContainer>
+          ) : (
+            <div className="premium-surface premium-outline rounded-2xl p-10 md:p-14 text-center max-w-3xl mx-auto">
+              <div className="icon-mark mx-auto mb-5">
+                <Briefcase className="w-5 h-5" />
+              </div>
+              <h3 className="font-display font-semibold text-2xl tracking-tight text-foreground mb-3">
+                No vacancies at present
+              </h3>
+              <p className="text-muted-foreground leading-relaxed max-w-xl mx-auto">
+                CKBHSE Limited is not currently recruiting. When a role opens, it
+                will be listed on this page with clear details and an application
+                route.
+              </p>
+            </div>
+          )}
         </PageContainer>
       </section>
 
-      <SectionReveal className="py-24 bg-gradient-to-br from-primary to-primary/80 text-primary-foreground">
-        <PageContainer variant="narrow" className="text-center">
-          <Users className="w-16 h-16 mx-auto mb-6 opacity-90" />
-          <h2 className="font-display font-bold text-4xl md:text-5xl mb-6">
+      <SectionReveal className="page-hero py-24 md:py-28">
+        <PageContainer variant="narrow" className="relative z-10 text-center">
+          <p className="section-kicker text-cyan-300/90">Future roles</p>
+          <h2 className="font-display font-bold text-4xl md:text-5xl tracking-tight text-secondary-foreground mb-5">
             {content.generalApplicationCta.title}
           </h2>
-          <p className="text-xl opacity-90 mb-8 leading-relaxed">
+          <p className="text-lg text-secondary-foreground/80 mb-9 leading-relaxed">
             {content.generalApplicationCta.description}
           </p>
           <Link href="/contact" data-testid="button-general-application">
             <Button
               size="lg"
-              variant="secondary"
-              className="font-semibold group"
+              className="font-semibold group shadow-xl shadow-cyan-500/20 rounded-xl"
             >
-              Submit General Application
+              Contact CKBHSE
               <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Button>
           </Link>
