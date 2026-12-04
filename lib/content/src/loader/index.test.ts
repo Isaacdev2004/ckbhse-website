@@ -4,7 +4,7 @@ import { contentLoader } from './index.js';
 describe('FileContentLoader', () => {
   it('loads and validates site configuration', () => {
     const site = contentLoader.getSiteConfig();
-    expect(site.navigation).toHaveLength(5);
+    expect(site.navigation).toHaveLength(4);
     expect(site.cta.label).toBe('Book Free Consultation');
   });
 

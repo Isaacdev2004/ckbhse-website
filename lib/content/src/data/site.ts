@@ -82,21 +82,6 @@ export const siteConfigData = {
       ],
     },
     {
-      id: 'resources',
-      label: 'Resources',
-      href: '/resources',
-      children: [
-        { label: 'Knowledge Centre', href: '/resources', available: true },
-        { label: 'Guides', href: '/resources?type=guides', available: true },
-        {
-          label: 'Downloads',
-          href: '/resources?type=templates',
-          available: true,
-        },
-        { label: 'Blog', href: '/blog', available: false },
-      ],
-    },
-    {
       id: 'about',
       label: 'About',
       href: '/about',
@@ -159,11 +144,6 @@ export const siteConfigData = {
         links: [
           { label: 'About Us', href: '/about', available: true },
           { label: 'Services', href: '/services', available: true },
-          {
-            label: 'Insights & Resources',
-            href: '/resources',
-            available: true,
-          },
           { label: 'Contact', href: '/contact', available: true },
         ],
       },

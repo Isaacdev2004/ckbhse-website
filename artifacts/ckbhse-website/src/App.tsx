@@ -12,8 +12,6 @@ import Home from '@/pages/home';
 import Services from '@/pages/services';
 import Industries from '@/pages/industries';
 import IndustryPage from '@/pages/industry-page';
-import Resources from '@/pages/resources';
-import ResourcePage from '@/pages/resource-page';
 import Knowledge from '@/pages/knowledge';
 import Careers from '@/pages/careers';
 import Faq from '@/pages/faq';
@@ -57,8 +55,6 @@ function Router() {
         <Route path="/services" component={Services} />
         <Route path="/industries/:slug" component={IndustryPage} />
         <Route path="/industries" component={Industries} />
-        <Route path="/resources/:type/:slug" component={ResourcePage} />
-        <Route path="/resources" component={Resources} />
         <Route path="/knowledge" component={Knowledge} />
         <Route path="/careers" component={Careers} />
         <Route path="/faq" component={Faq} />

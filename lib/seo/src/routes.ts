@@ -38,12 +38,6 @@ export function getPublicRoutes(): PublicRouteDefinition[] {
       getSeo: () => contentLoader.getIndustriesPage().seo,
     },
     {
-      id: 'resources',
-      path: '/resources',
-      indexable: true,
-      getSeo: () => contentLoader.getResourcesHubPage().seo,
-    },
-    {
       id: 'careers',
       path: '/careers',
       indexable: true,
@@ -99,12 +93,6 @@ export function getPublicRoutes(): PublicRouteDefinition[] {
     })),
     ...contentLoader.getIndustryPages().map((page) => ({
       id: `industry-${page.slug}`,
-      path: page.path,
-      indexable: true as const,
-      getSeo: () => page.seo,
-    })),
-    ...contentLoader.getResourcePages().map((page) => ({
-      id: `resource-${page.type}-${page.slug}`,
       path: page.path,
       indexable: true as const,
       getSeo: () => page.seo,

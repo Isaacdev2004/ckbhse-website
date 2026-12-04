@@ -82,8 +82,8 @@ describe('metadata', () => {
 describe('routes', () => {
   it('registers core public pages including leadership', () => {
     const routes = getPublicRoutes();
-    expect(routes.length).toBe(106);
-    expect(getIndexableRoutes().length).toBe(105);
+    expect(routes.length).toBe(72);
+    expect(getIndexableRoutes().length).toBe(71);
     expect(
       routes.some((r) => r.path === '/services/health-safety/risk-assessments'),
     ).toBe(true);
@@ -103,10 +103,6 @@ describe('sitemap', () => {
     expect(xml).toContain(
       '<loc>https://www.ckbhse.co.uk/industries/construction</loc>',
     );
-    expect(xml).toContain(
-      '<loc>https://www.ckbhse.co.uk/resources/articles/understanding-cdm-2015</loc>',
-    );
-    expect(xml).toContain('<loc>https://www.ckbhse.co.uk/resources</loc>');
     expect(xml).toContain(
       '<loc>https://www.ckbhse.co.uk/about/leadership</loc>',
     );
