@@ -16,7 +16,10 @@ export function ServiceNavigation({
   const categories = contentLoader.getServicesHubPage().categories;
 
   return (
-    <nav aria-label="Service categories" className="space-y-6">
+    <nav
+      aria-label="Service categories"
+      className="premium-surface rounded-2xl p-5 space-y-6"
+    >
       {categories.map((category) => {
         const categoryServices = pages.filter(
           (p) => p.category === category.id,
@@ -27,11 +30,11 @@ export function ServiceNavigation({
           <div key={category.id}>
             <Link
               href={`/services?category=${category.id}`}
-              className="font-display font-semibold text-sm uppercase tracking-wide text-foreground hover:text-primary transition-colors"
+              className="font-display font-semibold text-xs uppercase tracking-[0.14em] text-foreground hover:text-primary transition-colors"
             >
               {category.label}
             </Link>
-            <ul className="mt-2 space-y-1">
+            <ul className="mt-3 space-y-1">
               {categoryServices.map((service) => {
                 const isActive =
                   service.category === activeCategory &&
@@ -41,10 +44,10 @@ export function ServiceNavigation({
                     <Link
                       href={service.path}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`block text-sm py-1.5 px-2 rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                      className={`block text-sm py-2 px-2.5 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                         isActive
-                          ? 'bg-primary/10 text-primary font-medium'
-                          : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
+                          ? 'bg-primary/10 text-primary font-semibold'
+                          : 'text-muted-foreground hover:text-foreground hover:bg-muted/60'
                       }`}
                     >
                       {service.title}
@@ -56,7 +59,7 @@ export function ServiceNavigation({
           </div>
         );
       })}
-      <p className="text-xs text-muted-foreground pt-2 border-t border-border">
+      <p className="text-xs text-muted-foreground pt-3 border-t border-border/70">
         {Object.keys(SERVICE_CATEGORY_LABELS).length} practice areas ·{' '}
         {pages.length} services
       </p>

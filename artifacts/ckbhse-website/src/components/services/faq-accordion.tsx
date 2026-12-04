@@ -19,19 +19,24 @@ export function FaqAccordion({
 
   return (
     <section aria-labelledby="faq-heading">
+      <p className="section-kicker">FAQ</p>
       <h2
         id="faq-heading"
-        className="font-display font-bold text-3xl md:text-4xl text-foreground mb-8"
+        className="section-title text-3xl md:text-4xl mb-8"
       >
         {title}
       </h2>
-      <Accordion type="single" collapsible className="w-full">
+      <Accordion type="single" collapsible className="w-full space-y-3">
         {items.map((item, index) => (
-          <AccordionItem key={item.question} value={`faq-${index}`}>
-            <AccordionTrigger className="text-left text-base font-medium">
+          <AccordionItem
+            key={item.question}
+            value={`faq-${index}`}
+            className="premium-surface rounded-xl border-none px-4"
+          >
+            <AccordionTrigger className="text-left text-base font-semibold hover:no-underline">
               {item.question}
             </AccordionTrigger>
-            <AccordionContent className="text-muted-foreground leading-relaxed">
+            <AccordionContent className="text-muted-foreground leading-relaxed pb-4">
               {item.answer}
             </AccordionContent>
           </AccordionItem>

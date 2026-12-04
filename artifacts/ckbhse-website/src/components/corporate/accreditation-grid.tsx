@@ -20,20 +20,20 @@ export function AccreditationGrid({ items }: AccreditationGridProps) {
         return (
           <article
             key={item.slug}
-            className="bg-card border border-card-border rounded-xl p-6 hover:shadow-md transition-all"
+            className="premium-surface premium-outline rounded-2xl p-6 transition-transform duration-300 hover:-translate-y-1"
             aria-labelledby={`accreditation-${item.slug}`}
           >
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                <Icon className="w-6 h-6 text-primary" aria-hidden="true" />
+              <div className="icon-mark flex-shrink-0">
+                <Icon className="w-5 h-5" aria-hidden="true" />
               </div>
               <div>
-                <p className="text-xs font-medium text-primary uppercase tracking-wide mb-1">
+                <p className="text-xs font-semibold text-primary uppercase tracking-[0.14em] mb-2">
                   {categoryLabels[item.category]}
                 </p>
                 <h3
                   id={`accreditation-${item.slug}`}
-                  className="font-display font-semibold text-lg text-foreground mb-2"
+                  className="font-display font-semibold text-lg tracking-tight text-foreground mb-2"
                 >
                   {item.name}
                 </h3>

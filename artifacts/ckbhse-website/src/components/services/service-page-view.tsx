@@ -55,7 +55,7 @@ export function ServicePageView({ page }: ServicePageViewProps) {
       <PageStructuredData data={structuredData} />
       <ServiceHero hero={page.hero} subtitle={page.subtitle} />
 
-      <div className="py-16 bg-background">
+      <div className="py-20 bg-background">
         <PageContainer>
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
             <aside className="lg:col-span-1 order-2 lg:order-1">
@@ -69,11 +69,12 @@ export function ServicePageView({ page }: ServicePageViewProps) {
 
             <div className="lg:col-span-3 order-1 lg:order-2 space-y-16">
               <section aria-labelledby="overview-heading">
+                <p className="section-kicker">Overview</p>
                 <h2
                   id="overview-heading"
-                  className="font-display font-bold text-3xl text-foreground mb-6"
+                  className="section-title text-3xl md:text-4xl mb-6"
                 >
-                  Overview
+                  What this engagement covers
                 </h2>
                 <div className="space-y-4">
                   {page.overview.map((paragraph) => (

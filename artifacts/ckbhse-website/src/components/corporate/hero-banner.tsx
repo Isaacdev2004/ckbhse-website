@@ -4,11 +4,28 @@ import { PageContainer } from '@/components/page-container';
 
 interface CorporateHeroBannerProps {
   hero: PageHero;
+  imageSrc?: string;
+  imageAlt?: string;
 }
 
-export function CorporateHeroBanner({ hero }: CorporateHeroBannerProps) {
+export function CorporateHeroBanner({
+  hero,
+  imageSrc,
+  imageAlt = 'CKBHSE consultancy',
+}: CorporateHeroBannerProps) {
   return (
     <section className="page-hero py-28 md:py-32">
+      {imageSrc ? (
+        <div className="absolute inset-0 z-0">
+          <img
+            src={imageSrc}
+            alt={imageAlt}
+            className="h-full w-full object-cover opacity-20"
+            decoding="async"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0b2447] via-[#0b2447]/85 to-[#0b2447]/55" />
+        </div>
+      ) : null}
       <PageContainer className="relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 24 }}

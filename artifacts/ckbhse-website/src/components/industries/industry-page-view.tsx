@@ -58,7 +58,7 @@ export function IndustryPageView({ page }: IndustryPageViewProps) {
       <PageStructuredData data={structuredData} />
       <ServiceHero hero={page.hero} />
 
-      <div className="py-16 bg-background">
+      <div className="py-20 bg-background">
         <PageContainer>
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
             <aside className="lg:col-span-1 order-2 lg:order-1">
@@ -69,9 +69,10 @@ export function IndustryPageView({ page }: IndustryPageViewProps) {
 
             <div className="lg:col-span-3 order-1 lg:order-2 space-y-16">
               <section aria-labelledby="overview-heading">
+                <p className="section-kicker">Sector context</p>
                 <h2
                   id="overview-heading"
-                  className="font-display font-bold text-3xl text-foreground mb-6"
+                  className="section-title text-3xl md:text-4xl mb-6"
                 >
                   Why HSE matters in {page.name.toLowerCase()}
                 </h2>

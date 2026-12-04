@@ -13,14 +13,14 @@ export function GovernanceCards({ items }: GovernanceCardsProps) {
         return (
           <article
             key={item.title}
-            className="bg-card border border-card-border rounded-xl p-6"
+            className="premium-surface premium-outline rounded-2xl p-6 transition-transform duration-300 hover:-translate-y-1"
           >
             <div className="flex items-start gap-4">
-              <div className="w-11 h-11 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                <Icon className="w-5 h-5 text-primary" aria-hidden="true" />
+              <div className="icon-mark flex-shrink-0">
+                <Icon className="w-5 h-5" aria-hidden="true" />
               </div>
               <div>
-                <h3 className="font-display font-semibold text-lg text-foreground mb-2">
+                <h3 className="font-display font-semibold text-lg tracking-tight text-foreground mb-2">
                   {item.title}
                 </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">

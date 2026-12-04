@@ -18,6 +18,7 @@ import { SectionReveal } from '@/components/section-reveal';
 import { PageShell } from '@/components/page-shell';
 import { PageContainer } from '@/components/page-container';
 import { contentLoader } from '@/lib/content';
+import heroConsulting from '@/assets/hero-consulting.jpg';
 
 interface ContactFormState {
   firstName: string;
@@ -98,7 +99,6 @@ export default function Contact() {
         message: form.message,
       });
     } catch {
-      // API may be unavailable (e.g. suspended host). Fall back to email client.
       openMailtoEnquiry(selectedService);
     }
 
@@ -112,42 +112,59 @@ export default function Contact() {
     content.form.disclaimer.split('Privacy Notice');
 
   return (
-    <PageShell seo={content.seo} path="/contact">
-      <section className="bg-gradient-to-br from-secondary via-secondary/95 to-secondary/90 text-secondary-foreground py-24">
-        <PageContainer>
+    <PageShell seo={content.seo} path="/contact" withNavOffset={false}>
+      <section className="page-hero py-28 md:py-32">
+        <div className="absolute inset-0 z-0">
+          <img
+            src={heroConsulting}
+            alt="CKBHSE consultation discussion"
+            className="h-full w-full object-cover opacity-25"
+            decoding="async"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0b2447] via-[#0b2447]/88 to-[#0b2447]/6" />
+        </div>
+        <PageContainer className="relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] as const }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] as const }}
             className="max-w-4xl"
           >
+            {content.hero.badge ? (
+              <p className="section-kicker text-cyan-300/90 mb-5">
+                {content.hero.badge}
+              </p>
+            ) : (
+              <p className="section-kicker text-cyan-300/90 mb-5">Contact</p>
+            )}
             <h1
               id="page-title"
               tabIndex={-1}
-              className="font-display font-bold text-5xl md:text-6xl mb-6 outline-none"
+              className="font-display font-bold text-5xl md:text-6xl lg:text-[4.25rem] tracking-tight mb-6 outline-none"
             >
               {content.hero.title}
             </h1>
-            <p className="text-xl opacity-90 leading-relaxed">
+            <p className="text-lg md:text-xl text-secondary-foreground/85 leading-relaxed max-w-3xl">
               {content.hero.description}
             </p>
           </motion.div>
         </PageContainer>
       </section>
 
-      <section className="py-20 bg-background">
+      <section className="py-20 md:py-24 bg-background">
         <PageContainer>
-          <div className="grid lg:grid-cols-5 gap-12">
+          <div className="grid lg:grid-cols-5 gap-10 lg:gap-12">
             <div className="lg:col-span-2">
               <SectionReveal>
-                <h2 className="font-display font-bold text-3xl text-foreground mb-6">
+                <p className="section-kicker">Direct lines</p>
+                <h2 className="section-title text-3xl md:text-4xl mb-8">
                   {content.contactHeading}
                 </h2>
 
-                <div className="space-y-6 mb-10">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <Phone className="w-6 h-6 text-primary" />
+                <div className="space-y-5 mb-8">
+                  <div className="premium-surface premium-outline rounded-2xl p-5 flex items-start gap-4">
+                    <div className="icon-mark flex-shrink-0">
+                      <Phone className="w-5 h-5" />
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground mb-1">
@@ -163,9 +180,9 @@ export default function Contact() {
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <Mail className="w-6 h-6 text-primary" />
+                  <div className="premium-surface premium-outline rounded-2xl p-5 flex items-start gap-4">
+                    <div className="icon-mark flex-shrink-0">
+                      <Mail className="w-5 h-5" />
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground mb-1">
@@ -182,13 +199,16 @@ export default function Contact() {
                   </div>
                 </div>
 
-                <div className="bg-muted/50 rounded-xl p-6">
-                  <h3 className="font-display font-semibold text-lg text-foreground mb-4">
+                <div className="premium-surface rounded-2xl p-6">
+                  <h3 className="font-display font-semibold text-lg tracking-tight text-foreground mb-4">
                     {content.officeHours.title}
                   </h3>
-                  <div className="space-y-2 text-sm">
+                  <div className="space-y-3 text-sm">
                     {content.officeHours.schedule.map((entry, index) => (
-                      <div key={index} className="flex justify-between">
+                      <div
+                        key={index}
+                        className="flex justify-between gap-4 border-b border-border/60 pb-3 last:border-0 last:pb-0"
+                      >
                         <span className="text-muted-foreground">
                           {entry.days}
                         </span>
@@ -203,9 +223,10 @@ export default function Contact() {
             </div>
 
             <div className="lg:col-span-3">
-              <SectionReveal delay={0.2}>
-                <div className="bg-card border border-card-border rounded-2xl p-8">
-                  <h2 className="font-display font-bold text-3xl text-foreground mb-4">
+              <SectionReveal delay={0.12}>
+                <div className="premium-surface premium-outline rounded-2xl p-7 md:p-9">
+                  <p className="section-kicker">Consultation</p>
+                  <h2 className="section-title text-3xl md:text-4xl mb-4">
                     {content.form.title}
                   </h2>
                   <div className="space-y-4 text-muted-foreground mb-8 leading-relaxed">
@@ -216,21 +237,21 @@ export default function Contact() {
 
                   {submitted ? (
                     <motion.div
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      className="bg-primary/10 border border-primary/20 rounded-xl p-8 text-center"
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="bg-primary/10 border border-primary/20 rounded-2xl p-8 text-center"
                     >
-                      <CheckCircle2 className="w-16 h-16 text-primary mx-auto mb-4" />
-                      <h3 className="font-display font-bold text-2xl text-foreground mb-2">
+                      <CheckCircle2 className="w-14 h-14 text-primary mx-auto mb-4" />
+                      <h3 className="font-display font-bold text-2xl tracking-tight text-foreground mb-2">
                         {content.form.successTitle}
                       </h3>
-                      <p className="text-muted-foreground">
+                      <p className="text-muted-foreground leading-relaxed">
                         {content.form.successMessage}
                       </p>
                     </motion.div>
                   ) : (
                     <form onSubmit={handleSubmit} className="space-y-6">
-                      <h3 className="font-display font-semibold text-xl text-foreground">
+                      <h3 className="font-display font-semibold text-xl tracking-tight text-foreground">
                         {content.form.detailsHeading}
                       </h3>
 
@@ -261,7 +282,7 @@ export default function Contact() {
                               updateField('firstName')(event.target.value)
                             }
                             placeholder={fields.firstName.placeholder}
-                            className="mt-2"
+                            className="mt-2 rounded-xl"
                             data-testid="input-first-name"
                           />
                         </div>
@@ -281,7 +302,7 @@ export default function Contact() {
                               updateField('lastName')(event.target.value)
                             }
                             placeholder={fields.lastName.placeholder}
-                            className="mt-2"
+                            className="mt-2 rounded-xl"
                             data-testid="input-last-name"
                           />
                         </div>
@@ -304,7 +325,7 @@ export default function Contact() {
                               updateField('email')(event.target.value)
                             }
                             placeholder={fields.email.placeholder}
-                            className="mt-2"
+                            className="mt-2 rounded-xl"
                             data-testid="input-email"
                           />
                         </div>
@@ -324,7 +345,7 @@ export default function Contact() {
                               updateField('phone')(event.target.value)
                             }
                             placeholder={fields.phone.placeholder}
-                            className="mt-2"
+                            className="mt-2 rounded-xl"
                             data-testid="input-phone"
                           />
                         </div>
@@ -346,7 +367,7 @@ export default function Contact() {
                             updateField('company')(event.target.value)
                           }
                           placeholder={fields.company.placeholder}
-                          className="mt-2"
+                          className="mt-2 rounded-xl"
                           data-testid="input-company"
                         />
                       </div>
@@ -365,7 +386,7 @@ export default function Contact() {
                         >
                           <SelectTrigger
                             id="service"
-                            className="mt-2"
+                            className="mt-2 rounded-xl"
                             data-testid="select-service"
                           >
                             <SelectValue
@@ -400,7 +421,7 @@ export default function Contact() {
                           onChange={(event) =>
                             updateField('message')(event.target.value)
                           }
-                          className="mt-2"
+                          className="mt-2 rounded-xl"
                           placeholder={fields.message.placeholder}
                           data-testid="textarea-message"
                         />
@@ -409,7 +430,7 @@ export default function Contact() {
                       <Button
                         type="submit"
                         size="lg"
-                        className="w-full font-semibold group"
+                        className="w-full font-semibold group shadow-lg shadow-primary/20 rounded-xl"
                         disabled={submitting}
                         data-testid="button-submit-enquiry"
                       >
@@ -419,7 +440,7 @@ export default function Contact() {
                         <Send className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                       </Button>
 
-                      <p className="text-xs text-muted-foreground text-center">
+                      <p className="text-xs text-muted-foreground text-center leading-relaxed">
                         {disclaimerBefore}
                         <Link
                           href="/privacy-policy"
