@@ -102,6 +102,11 @@ export const homePageData = {
       description: 'Workplace safety and operational risk control',
     },
     {
+      icon: 'Flame',
+      name: 'Oil & Gas',
+      description: 'Process safety, compliance and high-hazard risk management',
+    },
+    {
       icon: 'Briefcase',
       name: 'Commercial Organisations',
       description: 'Proportionate HSE arrangements for growing businesses',
@@ -124,7 +129,7 @@ export const homePageData = {
     industries: {
       title: 'Supporting Businesses Across Different Sectors',
       description:
-        'We work with SMEs, growing businesses and larger organisations across manufacturing, aerospace, construction, facilities management, logistics and commercial sectors.',
+        'We work with SMEs, growing businesses and larger organisations across manufacturing, aerospace, construction, facilities management, warehousing and logistics, oil and gas, and commercial sectors.',
     },
     training: {
       title: 'The Right Level of Support for Your Business',
