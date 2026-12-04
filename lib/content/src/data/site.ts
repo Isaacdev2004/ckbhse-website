@@ -134,16 +134,87 @@ export const siteConfigData = {
     },
   ],
   footer: {
-    blurb: 'Health, Safety & Environment Consultancy',
+    blurb:
+      'Independent Health, Safety and Environmental consultancy providing practical advice, management support and flexible on-site and remote solutions across the UK.',
     copyright: '© 2026 CKBHSE Limited. All rights reserved.',
     sections: [
       {
-        id: 'quick-links',
-        title: 'Quick Links',
+        id: 'services',
+        title: 'Services',
+        links: [
+          { label: 'All Services', href: '/services', available: true },
+          {
+            label: 'Health & Safety Management',
+            href: '/services/health-safety/safety-management-systems',
+            available: true,
+          },
+          {
+            label: 'HSE Auditing & Consultancy',
+            href: '/services/health-safety/health-safety-audits',
+            available: true,
+          },
+          {
+            label: 'ISO 45001 & ISO 14001',
+            href: '/services/iso-management/iso-45001',
+            available: true,
+          },
+          {
+            label: 'Retained HSE Support',
+            href: '/services/compliance-regulatory/competent-person-services',
+            available: true,
+          },
+          {
+            label: 'Facilities & Building Compliance',
+            href: '/services/compliance-regulatory/facilities-building-compliance',
+            available: true,
+          },
+        ],
+      },
+      {
+        id: 'industries',
+        title: 'Industries',
+        links: [
+          { label: 'All Industries', href: '/industries', available: true },
+          {
+            label: 'Construction',
+            href: '/industries/construction',
+            available: true,
+          },
+          {
+            label: 'Manufacturing',
+            href: '/industries/manufacturing',
+            available: true,
+          },
+          {
+            label: 'Logistics & Transport',
+            href: '/industries/logistics',
+            available: true,
+          },
+          {
+            label: 'Healthcare',
+            href: '/industries/healthcare',
+            available: true,
+          },
+        ],
+      },
+      {
+        id: 'company',
+        title: 'Company',
         links: [
           { label: 'About Us', href: '/about', available: true },
-          { label: 'Services', href: '/services', available: true },
+          {
+            label: 'Leadership',
+            href: '/about/leadership',
+            available: true,
+          },
+          {
+            label: 'Why Choose CKBHSE',
+            href: '/about/why-choose-us',
+            available: true,
+          },
+          { label: 'Careers', href: '/careers', available: true },
           { label: 'Contact', href: '/contact', available: true },
+          { label: 'FAQ', href: '/faq', available: true },
         ],
       },
     ],
