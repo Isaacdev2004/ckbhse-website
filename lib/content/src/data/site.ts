@@ -73,7 +73,6 @@ export const siteConfigData = {
           href: '/industries/logistics',
           available: true,
         },
-        { label: 'Oil & Gas', href: '/industries/oil-gas', available: true },
         {
           label: 'Healthcare',
           href: '/industries/healthcare',
