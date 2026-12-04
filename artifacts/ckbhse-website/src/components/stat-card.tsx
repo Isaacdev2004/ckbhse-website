@@ -16,18 +16,18 @@ export function StatCard({
 }: StatCardProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.9 }}
-      whileInView={{ opacity: 1, scale: 1 }}
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5, delay }}
-      className="bg-card border border-card-border rounded-xl p-6 hover:shadow-lg transition-shadow"
+      transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
+      className="premium-surface premium-outline rounded-2xl p-6"
     >
       <div className="flex items-start gap-4">
-        <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-          <Icon className="w-6 h-6 text-primary" />
+        <div className="icon-mark flex-shrink-0">
+          <Icon className="w-5 h-5" aria-hidden="true" />
         </div>
         <div>
-          <div className="font-display font-bold text-3xl text-foreground mb-1">
+          <div className="font-display font-bold text-3xl tracking-tight text-foreground mb-1">
             {value}
           </div>
           <div className="text-sm text-muted-foreground font-medium">

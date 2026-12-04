@@ -7,19 +7,18 @@ interface StatisticGridProps {
 
 export function StatisticGrid({ items }: StatisticGridProps) {
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
       {items.map((stat) => {
         const Icon = resolveIcon(stat.icon);
         return (
           <div
             key={stat.label}
-            className="text-center bg-card border border-card-border rounded-xl p-6"
+            className="premium-surface premium-outline rounded-2xl p-6 text-center"
           >
-            <Icon
-              className="w-8 h-8 text-primary mx-auto mb-3"
-              aria-hidden="true"
-            />
-            <p className="font-display font-bold text-3xl text-foreground mb-1">
+            <div className="icon-mark mx-auto mb-4">
+              <Icon className="w-5 h-5" aria-hidden="true" />
+            </div>
+            <p className="font-display font-bold text-3xl tracking-tight text-foreground mb-1">
               {stat.value}
             </p>
             <p className="text-sm text-muted-foreground">{stat.label}</p>

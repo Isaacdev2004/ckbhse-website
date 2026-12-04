@@ -76,36 +76,37 @@ export default function Industries() {
     >
       {hubFaqSchema.length > 0 && <PageStructuredData data={hubFaqSchema} />}
 
-      <section className="bg-gradient-to-br from-secondary via-secondary/95 to-secondary/90 text-secondary-foreground py-24">
-        <PageContainer>
+      <section className="page-hero py-28 md:py-32">
+        <PageContainer className="relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] as const }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] as const }}
             className="max-w-4xl"
           >
             {content.hero.badge && (
-              <p className="text-sm font-semibold uppercase tracking-wider opacity-80 mb-4">
+              <p className="section-kicker text-cyan-300/90 mb-5">
                 {content.hero.badge}
               </p>
             )}
             <h1
               id="page-title"
               tabIndex={-1}
-              className="font-display font-bold text-5xl md:text-6xl mb-6 outline-none"
+              className="font-display font-bold text-5xl md:text-6xl lg:text-[4.25rem] tracking-tight mb-6 outline-none"
             >
               {content.hero.title}
             </h1>
-            <p className="text-xl opacity-90 leading-relaxed">
+            <p className="text-lg md:text-xl text-secondary-foreground/85 leading-relaxed max-w-3xl">
               {content.hero.description}
             </p>
           </motion.div>
         </PageContainer>
       </section>
 
-      <SectionReveal className="py-16 bg-background">
+      <SectionReveal className="py-20 bg-background">
         <PageContainer variant="narrow">
-          <h2 className="font-display font-bold text-3xl text-foreground mb-6">
+          <p className="section-kicker">Sector focus</p>
+          <h2 className="section-title text-3xl md:text-4xl mb-6">
             {content.overview.title}
           </h2>
           {content.overview.paragraphs.map((p) => (
@@ -119,35 +120,36 @@ export default function Industries() {
         </PageContainer>
       </SectionReveal>
 
-      <SectionReveal className="py-12 bg-muted/20">
+      <SectionReveal className="py-16 bg-muted/20">
         <PageContainer>
           <StatisticGrid items={content.industryStatistics} />
         </PageContainer>
       </SectionReveal>
 
       {featuredPages.length > 0 && (
-        <SectionReveal className="py-12 bg-background">
+        <SectionReveal className="py-20 bg-background">
           <PageContainer>
-            <h2 className="font-display font-bold text-3xl text-foreground mb-8">
-              Featured industries
+            <p className="section-kicker">Featured</p>
+            <h2 className="section-title text-3xl md:text-4xl mb-10">
+              Priority sectors
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {featuredPages.map((industry) => (
                 <Link
                   key={industry.path}
                   href={industry.path}
-                  className="group bg-card border border-card-border rounded-xl p-6 hover:border-primary/50 hover:shadow-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="group premium-surface premium-outline rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                  <div className="icon-mark mb-5">
                     {createElement(resolveIcon(industry.icon), {
-                      className: 'w-6 h-6 text-primary',
+                      className: 'w-5 h-5',
                       'aria-hidden': true,
                     })}
                   </div>
-                  <h3 className="font-display font-semibold text-xl text-foreground group-hover:text-primary mb-2">
+                  <h3 className="font-display font-semibold text-xl tracking-tight text-foreground group-hover:text-primary mb-2">
                     {industry.name}
                   </h3>
-                  <p className="text-sm text-muted-foreground line-clamp-2">
+                  <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
                     {industry.hero.description}
                   </p>
                 </Link>
@@ -157,7 +159,7 @@ export default function Industries() {
         </SectionReveal>
       )}
 
-      <div className="bg-background border-b border-border sticky top-20 z-40">
+      <div className="bg-background/90 backdrop-blur-xl border-b border-border/70 sticky top-20 z-40">
         <PageContainer className="space-y-4 py-4">
           <div className="relative max-w-md">
             <Search
@@ -169,7 +171,7 @@ export default function Industries() {
               placeholder="Search industries…"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10"
+              className="pl-10 rounded-xl"
               aria-label="Search industries"
             />
           </div>
@@ -177,7 +179,7 @@ export default function Industries() {
             <button
               type="button"
               onClick={() => setActiveSector('all')}
-              className={`px-4 py-2 rounded-lg font-medium text-sm whitespace-nowrap transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+              className={`filter-chip px-4 py-2 text-sm whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 activeSector === 'all'
                   ? 'bg-primary text-primary-foreground'
                   : 'bg-muted text-muted-foreground'
@@ -191,7 +193,7 @@ export default function Industries() {
                 key={sector.id}
                 type="button"
                 onClick={() => setActiveSector(sector.id)}
-                className={`px-4 py-2 rounded-lg font-medium text-sm whitespace-nowrap transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                className={`filter-chip px-4 py-2 text-sm whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   activeSector === sector.id
                     ? 'bg-primary text-primary-foreground'
                     : 'bg-muted text-muted-foreground'
@@ -206,10 +208,10 @@ export default function Industries() {
             <button
               type="button"
               onClick={() => setActiveTheme('all')}
-              className={`px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap ${
+              className={`filter-chip px-3 py-1.5 text-xs whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 activeTheme === 'all'
                   ? 'bg-secondary text-secondary-foreground'
-                  : 'bg-muted/50 text-muted-foreground'
+                  : 'bg-muted/60 text-muted-foreground'
               }`}
               aria-pressed={activeTheme === 'all'}
             >
@@ -220,10 +222,10 @@ export default function Industries() {
                 key={theme.id}
                 type="button"
                 onClick={() => setActiveTheme(theme.id)}
-                className={`px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap ${
+                className={`filter-chip px-3 py-1.5 text-xs whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   activeTheme === theme.id
                     ? 'bg-secondary text-secondary-foreground'
-                    : 'bg-muted/50 text-muted-foreground'
+                    : 'bg-muted/60 text-muted-foreground'
                 }`}
                 aria-pressed={activeTheme === theme.id}
               >
@@ -234,30 +236,30 @@ export default function Industries() {
         </PageContainer>
       </div>
 
-      <section className="py-16 bg-background" aria-live="polite">
+      <section className="py-20 bg-background" aria-live="polite">
         <PageContainer>
           <p className="text-sm text-muted-foreground mb-8">
             Showing {filteredCatalog.length} industr
             {filteredCatalog.length !== 1 ? 'ies' : 'y'}
           </p>
-          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-7">
             {filteredCatalog.map((item) => {
               const path = `/industries/${item.slug}`;
               return (
                 <motion.article
                   key={path}
                   variants={staggerItem}
-                  className="bg-card border border-card-border rounded-xl p-8 hover:shadow-xl hover:border-primary/50 transition-all"
+                  className="premium-surface premium-outline rounded-2xl p-8 transition-transform duration-300 hover:-translate-y-1"
                 >
-                  <div className="flex items-start gap-4 mb-4">
-                    <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <div className="flex items-start gap-4 mb-5">
+                    <div className="icon-mark flex-shrink-0">
                       {createElement(resolveIcon(item.icon), {
-                        className: 'w-7 h-7 text-primary',
+                        className: 'w-5 h-5',
                         'aria-hidden': true,
                       })}
                     </div>
                     <div>
-                      <h3 className="font-display font-semibold text-2xl text-foreground mb-2">
+                      <h3 className="font-display font-semibold text-2xl tracking-tight text-foreground mb-2">
                         {item.name}
                       </h3>
                       <p className="text-muted-foreground leading-relaxed">
@@ -269,14 +271,14 @@ export default function Industries() {
                     {item.topics.slice(0, 4).map((topic) => (
                       <span
                         key={topic}
-                        className="text-xs px-2 py-1 bg-muted rounded-md text-muted-foreground"
+                        className="text-xs px-2.5 py-1 bg-muted/80 rounded-md text-muted-foreground"
                       >
                         {topic}
                       </span>
                     ))}
                   </div>
                   <Link href={path}>
-                    <Button variant="outline" className="w-full group">
+                    <Button variant="outline" className="w-full group rounded-xl">
                       Explore {item.name}
                       <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </Button>

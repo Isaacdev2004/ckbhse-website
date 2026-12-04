@@ -18,7 +18,7 @@ export function SectionReveal({
   delay = 0,
 }: SectionRevealProps) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const isInView = useInView(ref, { once: true, margin: '-80px' });
   const controls = useAnimation();
   const prefersReducedMotion = useReducedMotion();
 
@@ -38,14 +38,14 @@ export function SectionReveal({
       initial="hidden"
       animate={controls}
       variants={{
-        hidden: { opacity: 0, y: 50 },
+        hidden: { opacity: 0, y: 22 },
         visible: {
           opacity: 1,
           y: 0,
           transition: {
-            duration: 0.6,
+            duration: 0.55,
             delay,
-            ease: [0.4, 0, 0.2, 1] as const,
+            ease: [0.22, 1, 0.36, 1] as const,
           },
         },
       }}
@@ -65,10 +65,10 @@ interface StaggerContainerProps {
 export function StaggerContainer({
   children,
   className = '',
-  staggerDelay = 0.1,
+  staggerDelay = 0.08,
 }: StaggerContainerProps) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const isInView = useInView(ref, { once: true, margin: '-80px' });
   const controls = useAnimation();
   const prefersReducedMotion = useReducedMotion();
 
@@ -104,13 +104,13 @@ export function StaggerContainer({
 }
 
 export const staggerItem = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 18 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.5,
-      ease: [0.4, 0, 0.2, 1] as const,
+      duration: 0.45,
+      ease: [0.22, 1, 0.36, 1] as const,
     },
   },
 };

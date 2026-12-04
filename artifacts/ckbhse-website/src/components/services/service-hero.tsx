@@ -9,28 +9,28 @@ interface ServiceHeroProps {
 
 export function ServiceHero({ hero, subtitle }: ServiceHeroProps) {
   return (
-    <section className="bg-gradient-to-br from-secondary via-secondary/95 to-secondary/90 text-secondary-foreground py-24">
-      <PageContainer>
+    <section className="page-hero py-28 md:py-32">
+      <PageContainer className="relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] as const }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] as const }}
           className="max-w-4xl"
         >
           {hero.badge && (
-            <p className="text-sm font-semibold uppercase tracking-wider opacity-80 mb-4">
+            <p className="section-kicker text-cyan-300/90 mb-5">
               {hero.badge}
             </p>
           )}
           <h1
             id="page-title"
             tabIndex={-1}
-            className="font-display font-bold text-5xl md:text-6xl mb-4 outline-none"
+            className="font-display font-bold text-5xl md:text-6xl lg:text-[4.25rem] tracking-tight mb-5 outline-none"
           >
             {hero.title}
           </h1>
           {(subtitle ?? hero.description) && (
-            <p className="text-xl opacity-90 leading-relaxed">
+            <p className="text-lg md:text-xl text-secondary-foreground/85 leading-relaxed max-w-3xl">
               {subtitle ?? hero.description}
             </p>
           )}

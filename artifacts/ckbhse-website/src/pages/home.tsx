@@ -47,7 +47,7 @@ export default function Home() {
                   transition={{ duration: 0.6, delay: 0.2 }}
                   className="inline-block mb-6"
                 >
-                  <span className="premium-surface px-4 py-2 rounded-full border border-primary/30 text-primary text-sm font-semibold shadow-sm">
+                  <span className="section-kicker text-cyan-300/90 mb-0">
                     {content.hero.badge}
                   </span>
                 </motion.div>
@@ -55,7 +55,7 @@ export default function Home() {
                 <h1
                   id="page-title"
                   tabIndex={-1}
-                  className="font-display font-bold text-5xl md:text-6xl lg:text-7xl text-secondary-foreground mb-6 leading-tight outline-none"
+                  className="font-display font-bold text-5xl md:text-6xl lg:text-[4.5rem] tracking-tight text-secondary-foreground mb-6 leading-[1.05] outline-none"
                 >
                   {content.hero.title}
                   <br />
@@ -151,28 +151,29 @@ export default function Home() {
 
         <SectionReveal className="py-24 bg-background">
           <PageContainer>
-            <div className="text-center mb-16">
-              <h2 className="font-display font-bold text-4xl md:text-5xl text-foreground mb-4">
+            <div className="text-center mb-16 max-w-3xl mx-auto">
+              <p className="section-kicker">Consultancy</p>
+              <h2 className="section-title text-4xl md:text-5xl mb-4">
                 {content.sections.services.title}
               </h2>
-              <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+              <p className="text-lg text-muted-foreground">
                 {content.sections.services.description}
               </p>
             </div>
 
-            <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-7">
               {content.coreServices.map((service) => {
                 const Icon = resolveIcon(service.icon);
                 return (
                   <motion.div
                     key={service.title}
                     variants={staggerItem}
-                    className="premium-surface premium-outline rounded-2xl p-8 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group"
+                    className="premium-surface premium-outline rounded-2xl p-8 hover:-translate-y-1 transition-all duration-300 group"
                   >
-                    <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
-                      <Icon className="w-7 h-7 text-primary" />
+                    <div className="icon-mark mb-6 group-hover:scale-105 transition-transform">
+                      <Icon className="w-5 h-5" />
                     </div>
-                    <h3 className="font-display font-semibold text-xl text-foreground mb-3">
+                    <h3 className="font-display font-semibold text-xl tracking-tight text-foreground mb-3">
                       {service.title}
                     </h3>
                     <p className="text-muted-foreground leading-relaxed">
@@ -196,11 +197,12 @@ export default function Home() {
 
         <SectionReveal className="py-24 bg-muted/20">
           <PageContainer>
-            <div className="text-center mb-16">
-              <h2 className="font-display font-bold text-4xl md:text-5xl text-foreground mb-4">
+            <div className="text-center mb-16 max-w-3xl mx-auto">
+              <p className="section-kicker">Sectors</p>
+              <h2 className="section-title text-4xl md:text-5xl mb-4">
                 {content.sections.industries.title}
               </h2>
-              <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+              <p className="text-lg text-muted-foreground">
                 {content.sections.industries.description}
               </p>
             </div>
@@ -212,15 +214,15 @@ export default function Home() {
                   <motion.div
                     key={industry.name}
                     variants={staggerItem}
-                    className="premium-surface premium-outline rounded-2xl p-6 text-center hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group"
+                    className="premium-surface premium-outline rounded-2xl p-6 text-center hover:-translate-y-1 transition-all duration-300 group"
                   >
-                    <div className="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:bg-primary group-hover:scale-110 transition-all">
-                      <Icon className="w-8 h-8 text-primary group-hover:text-primary-foreground transition-colors" />
+                    <div className="icon-mark mx-auto mb-4 group-hover:scale-105 transition-transform">
+                      <Icon className="w-5 h-5" />
                     </div>
-                    <h3 className="font-display font-semibold text-lg text-foreground mb-2">
+                    <h3 className="font-display font-semibold text-lg tracking-tight text-foreground mb-2">
                       {industry.name}
                     </h3>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-muted-foreground leading-relaxed">
                       {industry.description}
                     </p>
                   </motion.div>
@@ -239,18 +241,19 @@ export default function Home() {
           </PageContainer>
         </SectionReveal>
 
-        <SectionReveal className="py-24 bg-background">
-          <PageContainer variant="narrow" className="text-center">
-            <h2 className="font-display font-bold text-4xl md:text-5xl text-foreground mb-6">
+        <SectionReveal className="page-hero py-24 md:py-28">
+          <PageContainer variant="narrow" className="relative z-10 text-center">
+            <p className="section-kicker text-cyan-300/90">Get started</p>
+            <h2 className="font-display font-bold text-4xl md:text-5xl tracking-tight text-secondary-foreground mb-5">
               {content.sections.finalCta.title}
             </h2>
-            <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
+            <p className="text-lg md:text-xl text-secondary-foreground/80 mb-9 leading-relaxed">
               {content.sections.finalCta.description}
             </p>
             <Link href="/contact" data-testid="button-get-started">
               <Button
                 size="lg"
-                className="text-lg px-10 py-6 font-semibold group shadow-xl shadow-primary/25"
+                className="text-lg px-10 py-6 font-semibold group shadow-xl shadow-cyan-500/20"
               >
                 Contact CKBHSE
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
